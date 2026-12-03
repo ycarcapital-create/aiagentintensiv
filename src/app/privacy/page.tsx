@@ -15,7 +15,8 @@ export default function PrivacyPage() {
           {content.legalPages.back}
         </Link>
         <h1 className="font-display mt-6 text-3xl text-white sm:text-4xl">{content.legalPages.privacyTitle}</h1>
-        <p className="mt-6 text-base leading-7 text-slate-300">{content.legalPages.placeholder}</p>
+        <p className="mt-6 text-base leading-7 text-slate-300">{content.legalPages.privacyBody}</p>
+        <p className="mt-4 text-sm text-slate-400">{content.footer.organizer}</p>
       </main>
     </div>
   );

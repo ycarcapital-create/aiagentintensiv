@@ -37,7 +37,7 @@ export function CaseCarousel() {
       </div>
       <div
         ref={scroller}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         tabIndex={0}
         aria-label="Кейсы ASIMO"
       >

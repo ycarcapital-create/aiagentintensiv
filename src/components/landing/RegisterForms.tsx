@@ -14,8 +14,6 @@ const personInitial = {
   name: "",
   contact: "",
   email: "",
-  company: "",
-  position: "",
   process: "",
   consent: false,
 };
@@ -145,8 +143,6 @@ function IndividualForm() {
         <Field label={fields.name} name="name" required autoComplete="name" value={values.name} error={errors.name} onChange={(value) => update("name", value)} />
         <Field label={fields.contact} name="contact" required autoComplete="tel" value={values.contact} error={errors.contact} onChange={(value) => update("contact", value)} placeholder="@username или +375" />
         <Field label={fields.email} name="email" type="email" autoComplete="email" inputMode="email" value={values.email} error={errors.email} onChange={(value) => update("email", value)} />
-        <Field label={fields.company} name="company" autoComplete="organization" value={values.company} error={errors.company} onChange={(value) => update("company", value)} />
-        <Field label={fields.position} name="position" autoComplete="organization-title" value={values.position} error={errors.position} onChange={(value) => update("position", value)} />
         <Area label={fields.process} name="process" value={values.process} error={errors.process} onChange={(value) => update("process", value)} />
         <Consent checked={values.consent} error={errors.consent} onChange={(value) => update("consent", value)} />
         <Honeypot value={honeypot} onChange={setHoneypot} />

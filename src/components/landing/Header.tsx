@@ -10,15 +10,15 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/5 bg-[#05070b]/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-white/5 bg-[#05070b]/95">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
         <Link href="/#top" className="shrink-0">
           <Image
             src="/images/asimo-logo.png"
             alt={content.brand}
-            width={190}
-            height={44}
-            className="logo-blend h-7 w-auto sm:h-10"
+            width={1075}
+            height={259}
+            className="logo-blend h-8 w-auto sm:h-10"
             priority
           />
         </Link>
@@ -33,7 +33,7 @@ export function Header() {
           <CtaLink
             href="/#register"
             label="header"
-            className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/10 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
+            className="rounded-full bg-white/10 px-3 py-2 text-sm font-medium text-white ring-1 ring-white/10 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 sm:px-4"
           >
             {content.headerCta}
           </CtaLink>

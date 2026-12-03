@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Header } from "@/components/landing/Header";
+import { PriceOffer } from "@/components/landing/PriceOffer";
 import { content } from "@/content";
 
 export const metadata = {
@@ -15,7 +16,10 @@ export default function OfferPage() {
           {content.legalPages.back}
         </Link>
         <h1 className="font-display mt-6 text-3xl text-white sm:text-4xl">{content.legalPages.offerTitle}</h1>
-        <p className="mt-6 text-base leading-7 text-slate-300">{content.legalPages.placeholder}</p>
+        <PriceOffer className="mt-6" />
+        <p className="mt-4 text-base leading-7 text-slate-300">{content.register.when}</p>
+        <p className="mt-4 text-base leading-7 text-slate-300">{content.hero.note}</p>
+        <p className="mt-4 text-sm text-slate-400">{content.footer.organizer}</p>
       </main>
     </div>
   );

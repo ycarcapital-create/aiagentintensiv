@@ -137,10 +137,41 @@ body {
   .pipeline-line {
     animation: none;
   }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .pulse-dot {
   animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2ee9d0, #f0b429);
+  pointer-events: none;
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.rise.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
 }
 
 input,

@@ -10,19 +10,39 @@ export function StickyCta() {
 
   useEffect(() => {
     const hero = document.getElementById("hero");
+    const register = document.getElementById("register");
     if (!hero) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!entry.isIntersecting),
+    let heroVisible = true;
+    let registerVisible = false;
+    const sync = () => setVisible(!heroVisible && !registerVisible);
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        heroVisible = entry.isIntersecting;
+        sync();
+      },
       { threshold: 0.15 },
     );
-    observer.observe(hero);
-    return () => observer.disconnect();
+    heroObserver.observe(hero);
+    const registerObserver = register
+      ? new IntersectionObserver(
+          ([entry]) => {
+            registerVisible = entry.isIntersecting;
+            sync();
+          },
+          { threshold: 0.08 },
+        )
+      : null;
+    if (register && registerObserver) registerObserver.observe(register);
+    return () => {
+      heroObserver.disconnect();
+      registerObserver?.disconnect();
+    };
   }, []);
 
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#05070b]/90 p-3 backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#05070b] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <Link
         href="/#register"
         onClick={() => track("cta_click", { label: "sticky" })}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { content } from "@/content";
 
 const inputClass =
-  "rounded-2xl border bg-white/5 px-4 py-3.5 text-base text-white placeholder:text-slate-500";
+  "w-full min-w-0 rounded-2xl border bg-white/5 px-4 py-3.5 text-base text-white placeholder:text-slate-500";
 
 export function Field({
   label,

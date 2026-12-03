@@ -3,11 +3,15 @@ import Link from "next/link";
 import { CONTACTS } from "@/config";
 import { content } from "@/content";
 import { primaryButton, secondaryButton } from "@/components/landing/classes";
+
+const cta = `${primaryButton} w-full sm:w-auto`;
+const ctaGhost = `${secondaryButton} w-full sm:w-auto`;
 import { CaseCarousel } from "@/components/landing/CaseCarousel";
 import { CtaLink } from "@/components/landing/CtaLink";
 import { FaqList } from "@/components/landing/FaqList";
 import { Header } from "@/components/landing/Header";
 import { PriceOffer } from "@/components/landing/PriceOffer";
+import { Reveal, ScrollProgress } from "@/components/landing/ScrollEffects";
 import { ProgramDays } from "@/components/landing/ProgramDays";
 import { RegisterForms } from "@/components/landing/RegisterForms";
 import { StickyCta } from "@/components/landing/StickyCta";
@@ -23,20 +27,43 @@ export default function HomePage() {
         <div className="absolute inset-0 grid-fade opacity-70" />
       </div>
 
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />
-        <Pain />
-        <Result />
-        <Audience />
-        <Program />
-        <Expert />
-        <Cases />
-        <Terms />
-        <Register />
-        <Path />
-        <Faq />
-        <FinalCta />
+        <Reveal>
+          <Pain />
+        </Reveal>
+        <Reveal>
+          <Result />
+        </Reveal>
+        <Reveal>
+          <Audience />
+        </Reveal>
+        <Reveal>
+          <Program />
+        </Reveal>
+        <Reveal>
+          <Expert />
+        </Reveal>
+        <Reveal>
+          <Cases />
+        </Reveal>
+        <Reveal>
+          <Terms />
+        </Reveal>
+        <Reveal>
+          <Register />
+        </Reveal>
+        <Reveal>
+          <Path />
+        </Reveal>
+        <Reveal>
+          <Faq />
+        </Reveal>
+        <Reveal>
+          <FinalCta />
+        </Reveal>
         {/* Отзывы: блок скрыт, пока нет подтверждённых отзывов участников. */}
       </main>
       <Footer />
@@ -54,15 +81,15 @@ function Hero() {
     <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-xs font-medium text-cyan-200">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
             {content.hero.badge}
           </div>
-          <h1 className="font-display mt-6 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white">
-            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>. Сами.{" "}
-            <span className="text-cyan-200">Без подрядчиков</span>
+          <h1 className="font-display mt-4 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white">
+            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>.{" "}
+            <span className="text-cyan-200">Сами</span>
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+          <p className="mt-2 max-w-xl text-base leading-6 text-slate-300 sm:text-lg sm:leading-7">
             Вы приходите с <span className="text-white">рутинной задачей</span>. Через 3 дня у вас{" "}
             <span className="text-white">рабочий прототип</span> и навык делать новых. Ведёт{" "}
             <span className="text-cyan-200">Кирилл Молодой</span>, CEO и основатель ASIMO.BY.
@@ -70,17 +97,17 @@ function Hero() {
           <PriceOffer className="mt-4" />
           <div className="mt-4 grid grid-cols-2 gap-2">
             {content.hero.facts.map((fact) => (
-              <div key={fact.value} className="glass rounded-2xl px-4 py-3">
+              <div key={fact.value} className="glass rounded-2xl px-4 py-2.5">
                 <p className="text-sm font-medium text-white">{fact.value}</p>
                 <p className="mt-1 text-xs leading-5 text-slate-400">{fact.label}</p>
               </div>
             ))}
           </div>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <CtaLink href="/#register" label="hero-primary" className={primaryButton}>
+          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <CtaLink href="/#register" label="hero-primary" className={cta}>
               {content.hero.ctaPrimary}
             </CtaLink>
-            <CtaLink href="/#program" label="hero-program" className={secondaryButton}>
+            <CtaLink href="/#program" label="hero-program" className={ctaGhost}>
               {content.hero.ctaSecondary}
             </CtaLink>
           </div>
@@ -131,7 +158,7 @@ function Pain() {
       <p className="mt-8 text-slate-300">
           За 3 дня вы разберётесь с этим <span className="text-cyan-200">на своём кейсе</span>.
         </p>
-      <CtaLink href="/#register" label="pain" className={`${primaryButton} mt-6`}>
+      <CtaLink href="/#register" label="pain" className={`${cta} mt-6`}>
         {content.pain.cta}
       </CtaLink>
     </section>
@@ -154,7 +181,7 @@ function Result() {
         ))}
       </ul>
       <p className="mt-6 max-w-2xl text-sm leading-6 text-slate-400">{content.result.note}</p>
-      <CtaLink href="/#register" label="result" className={`${primaryButton} mt-6`}>
+      <CtaLink href="/#register" label="result" className={`${cta} mt-6`}>
         {content.result.cta}
       </CtaLink>
     </section>
@@ -194,7 +221,7 @@ function Audience() {
         {content.audience.note}
       </p>
       <div>
-        <CtaLink href="/#register" label="audience" className={`${primaryButton} mt-6`}>
+        <CtaLink href="/#register" label="audience" className={`${cta} mt-6`}>
           {content.audience.cta}
         </CtaLink>
       </div>
@@ -209,7 +236,7 @@ function Program() {
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.program.title}</h2>
       <ProgramDays />
       <p className="mt-6 text-sm text-slate-400">{content.program.note}</p>
-      <CtaLink href="/#register" label="program" className={`${primaryButton} mt-6`}>
+      <CtaLink href="/#register" label="program" className={`${cta} mt-6`}>
         {content.program.cta}
       </CtaLink>
     </section>
@@ -275,7 +302,7 @@ function Cases() {
         {content.cases.more}
       </a>
       <div>
-        <CtaLink href="/#register" label="cases" className={`${primaryButton} mt-6`}>
+        <CtaLink href="/#register" label="cases" className={`${cta} mt-6`}>
           {content.cases.cta}
         </CtaLink>
       </div>
@@ -297,24 +324,16 @@ function Terms() {
           </li>
         ))}
       </ul>
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
-        <article className="glass rounded-3xl p-6">
-          <h3 className="font-display text-xl text-white">{content.terms.leftTitle}</h3>
-          <ul className="mt-5 space-y-3 text-sm text-slate-300">
-            {content.terms.left.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-        <article className="glass rounded-3xl p-6">
-          <h3 className="font-display text-xl text-white">{content.terms.rightTitle}</h3>
-          <ul className="mt-5 space-y-3 text-sm text-slate-300">
-            {content.terms.right.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-      </div>
+      <h3 className="font-display mt-10 text-2xl text-white">{content.terms.journeyTitle}</h3>
+      <ol className="mt-5 grid gap-3 md:grid-cols-3">
+        {content.terms.journey.map((step, index) => (
+          <li key={step.day} className="glass rounded-3xl p-5">
+            <p className="font-display text-sm text-cyan-200">0{index + 1}</p>
+            <p className="mt-3 text-base font-medium text-white">{step.day}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">{step.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -395,10 +414,10 @@ function FinalCta() {
         </h2>
         <PriceOffer className="mt-5" />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <CtaLink href="/#register" label="final" className={primaryButton}>
+          <CtaLink href="/#register" label="final" className={cta}>
             {content.final.cta}
           </CtaLink>
-          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className={ctaGhost}>
             {content.final.question}
           </a>
         </div>
@@ -412,7 +431,7 @@ function Footer() {
     <footer className="border-t border-white/5">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <Image src="/images/asimo-logo.png" alt={content.brand} width={150} height={34} className="logo-blend h-8 w-auto" />
+          <Image src="/images/asimo-logo.png" alt={content.brand} width={1075} height={259} className="logo-blend h-8 w-auto" />
           <p className="mt-4 text-sm text-slate-400">{content.footer.organizer}</p>
           <p className="mt-4 text-xs text-slate-500">{content.footer.copyright}</p>
         </div>

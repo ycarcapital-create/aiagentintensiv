@@ -26,7 +26,6 @@ function line(label: string, value: string): string {
 }
 
 export function individualMessage(input: IndividualLead): string {
-  const company = [input.company, input.position].filter(Boolean).join(" / ") || "не указано";
   const text = [
     "Интенсив «AI-агент за 3 дня»",
     "🆕 <b>Интенсив «AI-агент за 3 дня»: новая заявка</b>",
@@ -35,7 +34,6 @@ export function individualMessage(input: IndividualLead): string {
     line("Имя", input.name),
     line("Контакт", input.contact),
     line("Email", input.email || "не указано"),
-    line("Компания / должность", company),
     line("Процесс", clip(input.process || "не указано", 900)),
     line("Источник", attribution(input) || "не указан"),
     line("Время", `${minskNow()} (Europe/Minsk)`),

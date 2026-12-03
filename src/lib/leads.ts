@@ -13,8 +13,6 @@ export type IndividualLead = {
   name: string;
   contact: string;
   email: string;
-  company: string;
-  position: string;
   process: string;
   consent: boolean;
   utm: string;
@@ -78,8 +76,6 @@ export function normalizeIndividual(raw: unknown): IndividualLead {
     name: cleanLine(data.name, 120),
     contact: cleanLine(data.contact, 160),
     email: cleanLine(data.email, 200).toLowerCase(),
-    company: cleanLine(data.company, 200),
-    position: cleanLine(data.position, 160),
     process: cleanMultiline(data.process, 2000),
     consent: readConsent(data.consent),
     utm: cleanLine(data.utm, 300),

@@ -44,8 +44,6 @@ export async function POST(request: Request) {
       name: input.name,
       contact: input.contact,
       email: input.email || null,
-      company: input.company || null,
-      position: input.position || null,
       process: input.process || null,
       consent: true,
       source: attribution(input) || null,
