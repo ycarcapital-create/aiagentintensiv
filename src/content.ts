@@ -1,4 +1,14 @@
-import { CITY, CONTACTS, EVENT_DAYS, HOURS_PER_DAY, ORGANIZER, PRICE_BYN, SEATS_TOTAL } from "@/config";
+import {
+  CITY,
+  CONTACTS,
+  EVENT_DAYS,
+  FULL_PRICE_BYN,
+  HOURS_PER_DAY,
+  OFFER_UNTIL,
+  ORGANIZER,
+  PRICE_BYN,
+  SEATS_TOTAL,
+} from "@/config";
 
 const MONTHS = [
   "января",
@@ -35,6 +45,8 @@ const startWithYear = formatDay(EVENT_DAYS[0], true);
 const endWithYear = formatDay(EVENT_DAYS[2], true);
 const hours = hoursPhrase(HOURS_PER_DAY);
 const price = `${PRICE_BYN} BYN`;
+const fullPrice = `${FULL_PRICE_BYN} BYN`;
+const offerUntil = formatDay(OFFER_UNTIL, true);
 
 export const content = {
   meta: {
@@ -51,7 +63,13 @@ export const content = {
     { href: "/#faq", label: "FAQ" },
   ],
   headerCta: "Занять место",
-  stickyCta: `${price} · Занять место`,
+  stickyCta: "Успеть в этом году",
+  offer: {
+    fullPrice,
+    price,
+    until: offerUntil,
+    line: `Только до ${offerUntil}. Успейте купить в этом году.`,
+  },
   hero: {
     badge: `Офлайн • ${CITY} • начало ${start} по ${end} ${EVENT_DAYS[0].slice(0, 4)} • ${hours} • всего ${SEATS_TOTAL} мест`,
     title: "Постройте своего AI-агента за 3 дня. Сами. Без подрядчиков",
@@ -63,7 +81,7 @@ export const content = {
       { value: "Ваш реальный кейс", label: "один процесс из вашего бизнеса" },
       { value: "Без программирования", label: "нужны ноутбук и задача" },
     ],
-    ctaPrimary: `Занять место за ${price}`,
+    ctaPrimary: "Успеть в этом году",
     ctaSecondary: "Смотреть программу",
     note: "Подписки, API и токены оплачиваются отдельно (в среднем около 100 USD, считаем вместе в первый день).",
   },
@@ -71,10 +89,30 @@ export const content = {
     eyebrow: "зачем это",
     title: "Пока вы читаете про AI, конкуренты уже автоматизируют рутину",
     cards: [
-      { title: "Рутина", text: "Команда тонет в отчётах, заявках, переписках и контенте." },
-      { title: "Подрядчики", text: "Подрядчики дорогие и непрозрачные." },
-      { title: "ChatGPT", text: "ChatGPT открыт, но в процесс не встроен." },
-      { title: "Старт", text: "Неясно, с чего начать и сколько это стоит." },
+      {
+        title: "Рутина",
+        text: "Команда тонет в отчётах, заявках, переписках и контенте.",
+        image: "/images/pain-routine.png",
+        alt: "Стопка отчётов и переписок",
+      },
+      {
+        title: "Подрядчики",
+        text: "Подрядчики дорогие и непрозрачные.",
+        image: "/images/pain-vendors.png",
+        alt: "Закрытая папка с договором",
+      },
+      {
+        title: "ChatGPT",
+        text: "ChatGPT открыт, но в процесс не встроен.",
+        image: "/images/pain-chat.png",
+        alt: "Чат на ноутбуке отдельно от рабочего процесса",
+      },
+      {
+        title: "Старт",
+        text: "Неясно, с чего начать и сколько это стоит.",
+        image: "/images/pain-start.png",
+        alt: "Вопрос о первом шаге",
+      },
     ],
     bridge: "За 3 дня вы разберётесь с этим на своём кейсе.",
     cta: "Хочу так же",
@@ -122,7 +160,7 @@ export const content = {
           "Знакомство и кейсы участников",
           "Выбор одного процесса: повторяемый, измеримый, на безопасных данных",
           "Основы агентов: модель, инструменты, память, оболочка",
-          "Cursor и Lovable",
+          "Cursor, Lovable и множество других инструментов: n8n, Make, ChatGPT, Claude, Gemini, Telegram, таблицы, CRM и MCP",
           "Описание процесса вместе с AI: ТЗ, схема, интеграции",
           "Сервер, домен, хостинг, выбор LLM, API и MCP",
           "Инструментарий и расчёт стоимости подписок и токенов",
@@ -157,7 +195,7 @@ export const content = {
       },
     ],
     note: `${CITY}, начало ${start} по ${end} ${EVENT_DAYS[0].slice(0, 4)}, ${hours}.`,
-    cta: `Успеть на ${start}`,
+    cta: "Успеть в этом году",
   },
   expert: {
     eyebrow: "эксперт",
@@ -165,7 +203,13 @@ export const content = {
     name: "Кирилл Молодой",
     role: "CEO & Founder ASIMO.BY",
     photoAlt: "Кирилл Молодой, CEO и основатель ASIMO.BY",
-    factsLabel: "[ВСТАВИТЬ проверенные факты]",
+    facts: [
+      "10 лет в реальном бизнесе и опыт масштабирования международных проектов",
+      "Основатель ASIMO: агентство с 2023 года, сайты, AI-агенты и автоматизация",
+      "50+ сданных проектов",
+      "Клиенты в СНГ и ОАЭ",
+      "Команда из 9 специалистов: от AI-инженера до разработки и запуска",
+    ],
     siteLabel: "asimo.by",
   },
   cases: {
@@ -175,18 +219,26 @@ export const content = {
       {
         title: "AI-администратор для бьюти-сферы",
         text: "Запись 24/7 в Telegram и Instagram, голос, напоминания.",
+        image: "/images/case-beauty.png",
+        alt: "Стойка салона и телефон с перепиской",
       },
       {
         title: "Личный AI-ассистент в Telegram",
         text: "Календарь и задачи: текст, голос, скриншоты.",
+        image: "/images/case-assistant.png",
+        alt: "Телефон, календарь и блокнот",
       },
       {
         title: "Мультиагентный AI-маркетолог",
         text: "Контент-план, тексты, визуалы, автопостинг.",
+        image: "/images/case-marketing.png",
+        alt: "Экраны с контентом в тёмной студии",
       },
       {
         title: "CRM для логистики с AI",
         text: "Распознавание документов, прогноз остатков.",
+        image: "/images/case-logistics.png",
+        alt: "Документы и ноутбук на складе",
       },
     ],
     more: "Все работы ASIMO",
@@ -194,7 +246,7 @@ export const content = {
   },
   terms: {
     eyebrow: "условия",
-    title: `Что вы получаете за ${price}`,
+    title: "Что вы забираете с собой",
     items: [
       "3 дня очной работы с экспертом",
       "Разбор вашего процесса",
@@ -219,7 +271,7 @@ export const content = {
   },
   register: {
     eyebrow: "запись и оплата",
-    title: `Занять место: ${price}`,
+    title: "Занять место в этом году",
     when: `${CITY} · начало ${startWithYear} по ${endWithYear} · ${hours} · ${SEATS_TOTAL} мест`,
     extraTitle: "Оплачивается отдельно",
     extra:
@@ -285,6 +337,10 @@ export const content = {
     title: "Частые вопросы",
     items: [
       {
+        q: "До какого числа действует 495 BYN?",
+        a: `Цена ${price} вместо ${fullPrice} действует до ${offerUntil}. После этой даты место стоит ${fullPrice}. Успейте оплатить в этом году.`,
+      },
+      {
         q: "Нужно ли программировать?",
         a: "Нет. Интенсив рассчитан на людей без опыта разработки. Нужны ноутбук и конкретная задача.",
       },
@@ -324,7 +380,7 @@ export const content = {
   },
   final: {
     title: "Через 3 дня у вас будет агент. Или ещё одна вкладка с идеями",
-    cta: `Занять место за ${price}`,
+    cta: "Успеть в этом году",
     question: "Задать вопрос",
   },
   footer: {

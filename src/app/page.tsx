@@ -3,9 +3,11 @@ import Link from "next/link";
 import { CONTACTS } from "@/config";
 import { content } from "@/content";
 import { primaryButton, secondaryButton } from "@/components/landing/classes";
+import { CaseCarousel } from "@/components/landing/CaseCarousel";
 import { CtaLink } from "@/components/landing/CtaLink";
 import { FaqList } from "@/components/landing/FaqList";
 import { Header } from "@/components/landing/Header";
+import { PriceOffer } from "@/components/landing/PriceOffer";
 import { ProgramDays } from "@/components/landing/ProgramDays";
 import { RegisterForms } from "@/components/landing/RegisterForms";
 import { StickyCta } from "@/components/landing/StickyCta";
@@ -49,18 +51,24 @@ function Eyebrow({ children }: { children: string }) {
 
 function Hero() {
   return (
-    <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:pb-28 lg:pt-20">
+    <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-xs font-medium text-cyan-200">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
             {content.hero.badge}
           </div>
-          <h1 className="font-display mt-6 max-w-xl text-[clamp(2.1rem,5.4vw,4.4rem)] leading-[1.05] tracking-tight text-white">
-            {content.hero.title}
+          <h1 className="font-display mt-6 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white">
+            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>. Сами.{" "}
+            <span className="text-cyan-200">Без подрядчиков</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300 sm:text-xl">{content.hero.subtitle}</p>
-          <div className="mt-6 grid grid-cols-2 gap-3">
+          <p className="mt-3 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+            Вы приходите с <span className="text-white">рутинной задачей</span>. Через 3 дня у вас{" "}
+            <span className="text-white">рабочий прототип</span> и навык делать новых. Ведёт{" "}
+            <span className="text-cyan-200">Кирилл Молодой</span>, CEO и основатель ASIMO.BY.
+          </p>
+          <PriceOffer className="mt-4" />
+          <div className="mt-4 grid grid-cols-2 gap-2">
             {content.hero.facts.map((fact) => (
               <div key={fact.value} className="glass rounded-2xl px-4 py-3">
                 <p className="text-sm font-medium text-white">{fact.value}</p>
@@ -68,7 +76,7 @@ function Hero() {
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <CtaLink href="/#register" label="hero-primary" className={primaryButton}>
               {content.hero.ctaPrimary}
             </CtaLink>
@@ -78,7 +86,7 @@ function Hero() {
           </div>
           <p className="mt-4 max-w-xl text-xs leading-5 text-slate-500">{content.hero.note}</p>
         </div>
-        <div className="relative">
+        <div className="relative hidden lg:block">
           <div className="orb left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 bg-cyan-400/20" />
           <div className="floaty relative mx-auto max-w-md">
             <Image
@@ -86,7 +94,7 @@ function Hero() {
               alt=""
               width={460}
               height={500}
-              className="logo-blend mx-auto h-auto w-[78%] drop-shadow-[0_0_50px_rgba(46,233,208,0.25)]"
+              className="mx-auto h-auto w-[78%]"
               priority
             />
             <div className="glass absolute -left-2 top-8 rounded-2xl px-3 py-2 text-xs text-slate-200 sm:left-0">Ваш процесс</div>
@@ -105,17 +113,24 @@ function Pain() {
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div className="max-w-2xl">
         <Eyebrow>{content.pain.eyebrow}</Eyebrow>
-        <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.pain.title}</h2>
+        <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
+          Пока вы читаете про AI, <span className="text-cyan-200">конкуренты уже автоматизируют рутину</span>
+        </h2>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {content.pain.cards.map((card) => (
-          <article key={card.title} className="glass rounded-3xl p-5">
-            <h3 className="font-display text-lg text-white">{card.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
+          <article key={card.title} className="glass overflow-hidden rounded-3xl">
+            <Image src={card.image} alt={card.alt} width={640} height={640} className="h-40 w-full object-cover" />
+            <div className="p-5">
+              <h3 className="font-display text-lg text-white">{card.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
+            </div>
           </article>
         ))}
       </div>
-      <p className="mt-8 text-slate-300">{content.pain.bridge}</p>
+      <p className="mt-8 text-slate-300">
+          За 3 дня вы разберётесь с этим <span className="text-cyan-200">на своём кейсе</span>.
+        </p>
       <CtaLink href="/#register" label="pain" className={`${primaryButton} mt-6`}>
         {content.pain.cta}
       </CtaLink>
@@ -127,7 +142,9 @@ function Result() {
   return (
     <section id="result" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.result.eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.result.title}</h2>
+      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">
+        Что у вас будет <span className="text-cyan-200">через 3 дня</span>
+      </h2>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
         {content.result.items.map((item) => (
           <li key={item} className="glass flex gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
@@ -220,7 +237,13 @@ function Expert() {
           <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.expert.title}</h2>
           <p className="font-display mt-6 text-3xl text-white">{content.expert.name}</p>
           <p className="mt-3 text-lg text-cyan-200">{content.expert.role}</p>
-          <p className="mt-5 max-w-xl text-base leading-7 text-amber-100">{content.expert.factsLabel}</p>
+          <ul className="mt-6 grid gap-3">
+            {content.expert.facts.map((fact) => (
+              <li key={fact} className="glass rounded-2xl px-4 py-3 text-sm text-slate-200">
+                {fact}
+              </li>
+            ))}
+          </ul>
           <a
             href={CONTACTS.siteUrl}
             target="_blank"
@@ -239,15 +262,10 @@ function Cases() {
   return (
     <section id="cases" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.cases.eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.cases.title}</h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        {content.cases.items.map((item) => (
-          <article key={item.title} className="glass rounded-3xl p-5">
-            <h3 className="font-display text-lg text-white">{item.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-300">{item.text}</p>
-          </article>
-        ))}
-      </div>
+      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">
+        Показываем на <span className="text-cyan-200">реальных кейсах</span>, а не на слайдах
+      </h2>
+      <CaseCarousel />
       <a
         href={CONTACTS.siteUrl}
         target="_blank"
@@ -270,6 +288,7 @@ function Terms() {
     <section id="terms" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.terms.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.terms.title}</h2>
+      <PriceOffer className="mt-4" />
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
         {content.terms.items.map((item) => (
           <li key={item} className="glass flex gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
@@ -306,7 +325,10 @@ function Register() {
       <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <Eyebrow>{content.register.eyebrow}</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.register.title}</h2>
+          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
+          {content.register.title}
+        </h2>
+          <PriceOffer className="mt-4" />
           <p className="mt-4 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-medium text-cyan-200">
             {content.register.when}
           </p>
@@ -368,7 +390,10 @@ function FinalCta() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <div className="glass rounded-[2rem] px-6 py-10 sm:px-10">
-        <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">{content.final.title}</h2>
+        <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">
+          Через 3 дня у вас будет <span className="text-cyan-200">агент</span>. Или ещё одна вкладка с идеями
+        </h2>
+        <PriceOffer className="mt-5" />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <CtaLink href="/#register" label="final" className={primaryButton}>
             {content.final.cta}

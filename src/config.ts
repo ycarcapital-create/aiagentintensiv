@@ -4,6 +4,10 @@
  */
 export const PRICE_BYN = 495;
 
+export const FULL_PRICE_BYN = 950;
+
+export const OFFER_UNTIL = "2026-12-31";
+
 export const EVENT_DAYS = ["2027-01-22", "2027-01-23", "2027-01-24"] as const;
 
 export const HOURS_PER_DAY = 4;
