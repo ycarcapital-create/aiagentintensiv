@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS leads (
+  id serial PRIMARY KEY,
+  name varchar(120) NOT NULL,
+  contact varchar(160) NOT NULL,
+  email varchar(200),
+  company varchar(200),
+  position varchar(160),
+  process text,
+  consent boolean NOT NULL,
+  source varchar(500),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS legal_leads (
+  id serial PRIMARY KEY,
+  org_name varchar(300) NOT NULL,
+  unp varchar(9) NOT NULL,
+  legal_address text NOT NULL,
+  iban varchar(34) NOT NULL,
+  bank varchar(200) NOT NULL,
+  bic varchar(11) NOT NULL,
+  signatory varchar(200) NOT NULL,
+  basis varchar(200) NOT NULL,
+  contact_name varchar(200) NOT NULL,
+  email varchar(200) NOT NULL,
+  phone varchar(160) NOT NULL,
+  participants integer NOT NULL,
+  participant_names text,
+  amount_byn integer NOT NULL,
+  consent boolean NOT NULL,
+  source varchar(500),
+  created_at timestamptz NOT NULL DEFAULT now()
+);

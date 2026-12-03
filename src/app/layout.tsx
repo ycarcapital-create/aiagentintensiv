@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Manrope, Unbounded } from "next/font/google";
+import { content } from "@/content";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -16,10 +17,15 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Создание отдела SMM из AI-агентов — бесплатный интенсив | ASIMO",
-  description:
-    "Бесплатный интенсив: соберите AI-команду, которая находит тренды, создаёт контент-план, генерирует контент, публикует его и контролирует результат.",
-  icons: { icon: "/favicon.png" },
+  title: content.meta.title,
+  description: content.meta.description,
+  icons: { icon: "/images/asimo-logo.png" },
+  openGraph: {
+    title: content.meta.title,
+    description: content.meta.description,
+    locale: "ru_RU",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,10 +1,35 @@
-import { pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { boolean, integer, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
-export const registrations = pgTable("registrations", {
+export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
   name: varchar("name", { length: 120 }).notNull(),
-  telegram: varchar("telegram", { length: 160 }).notNull(),
-  phone: varchar("phone", { length: 40 }).notNull(),
-  comment: text("comment"),
+  contact: varchar("contact", { length: 160 }).notNull(),
+  email: varchar("email", { length: 200 }),
+  company: varchar("company", { length: 200 }),
+  position: varchar("position", { length: 160 }),
+  process: text("process"),
+  consent: boolean("consent").notNull(),
+  source: varchar("source", { length: 500 }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const legalLeads = pgTable("legal_leads", {
+  id: serial("id").primaryKey(),
+  orgName: varchar("org_name", { length: 300 }).notNull(),
+  unp: varchar("unp", { length: 9 }).notNull(),
+  legalAddress: text("legal_address").notNull(),
+  iban: varchar("iban", { length: 34 }).notNull(),
+  bank: varchar("bank", { length: 200 }).notNull(),
+  bic: varchar("bic", { length: 11 }).notNull(),
+  signatory: varchar("signatory", { length: 200 }).notNull(),
+  basis: varchar("basis", { length: 200 }).notNull(),
+  contactName: varchar("contact_name", { length: 200 }).notNull(),
+  email: varchar("email", { length: 200 }).notNull(),
+  phone: varchar("phone", { length: 160 }).notNull(),
+  participants: integer("participants").notNull(),
+  participantNames: text("participant_names"),
+  amountByn: integer("amount_byn").notNull(),
+  consent: boolean("consent").notNull(),
+  source: varchar("source", { length: 500 }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
