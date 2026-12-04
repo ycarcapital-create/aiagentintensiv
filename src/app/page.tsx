@@ -13,6 +13,7 @@ import { FaqList } from "@/components/landing/FaqList";
 import { FestiveShape } from "@/components/landing/FestiveShape";
 import { Header } from "@/components/landing/Header";
 import { SenseMark } from "@/components/landing/SenseMark";
+import { PinnedRobot } from "@/components/landing/PinnedRobot";
 import { PriceOffer } from "@/components/landing/PriceOffer";
 import { Reveal, ScrollProgress } from "@/components/landing/ScrollEffects";
 import { ProgramDays } from "@/components/landing/ProgramDays";
@@ -38,7 +39,7 @@ export default function HomePage() {
 
       <ScrollProgress />
       <Header />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Reveal>
           <Pain />
@@ -145,14 +146,7 @@ function Hero() {
           </div>
           <div className="relative z-30 mt-1 lg:hidden">
             <div className="relative h-[34rem]">
-              <Image
-                src="/images/hero-robot.png"
-                alt=""
-                width={900}
-                height={1200}
-                priority
-                className="pointer-events-none absolute left-1/2 top-0 z-20 h-[33rem] w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)]"
-              />
+              <PinnedRobot />
               {content.hero.facts.map((fact, index) => (
                 <div key={fact.value} className={`hero-chip absolute z-30 max-w-[8.6rem] ${heroSpots[index]}`}>
                   <HeroFact fact={fact} compact />
