@@ -72,14 +72,14 @@ export const content = {
     save: `${FULL_PRICE_BYN - PRICE_BYN} BYN`,
   },
   hero: {
-    badge: `Офлайн • ${CITY} • начало ${start} по ${end} ${EVENT_DAYS[0].slice(0, 4)} • ${hours} • всего ${SEATS_TOTAL} мест`,
+    badge: `Офлайн • ${CITY} • начало ${start} по ${end} ${EVENT_DAYS[0].slice(0, 4)} • ${hours} • до ${SEATS_TOTAL} человек`,
     title: "Постройте своего AI-агента за 3 дня",
     badgeShort: "С 22.01 по 24.01.2027",
     subtitle:
       "Вы приходите с Вашей задачей — 3 дня вместе создаём ИИ-агента для её решения, и знание, как создавать их, остаётся у Вас.",
     facts: [
       { value: "3 дня", label: "очно, своими руками", mark: "calendar" },
-      { value: `${SEATS_TOTAL} человек`, label: "маленькая группа", mark: "people" },
+      { value: `До ${SEATS_TOTAL} человек`, label: "практически индивидуальная работа", mark: "people" },
       { value: "Ваш реальный кейс", label: "один процесс из вашего бизнеса", mark: "briefcase" },
       { value: "Без программирования", label: "нужны ноутбук и задача", mark: "laptop" },
     ],
@@ -238,7 +238,7 @@ export const content = {
         title: "Мультиагентный AI-маркетолог",
         text: "Контент-план, тексты, визуалы, автопостинг.",
         image: "/images/case-marketing.png",
-        alt: "Экраны с контентом в тёмной студии",
+        alt: "Яркие экраны с контентом и новогодний декор",
       },
       {
         title: "CRM для логистики с AI",
@@ -265,7 +265,7 @@ export const content = {
   register: {
     eyebrow: "запись и оплата",
     title: "Занять место в этом году",
-    when: `${CITY} · начало ${startWithYear} по ${endWithYear} · ${hours} · ${SEATS_TOTAL} мест`,
+    when: `${CITY} · начало ${startWithYear} по ${endWithYear} · ${hours} · до ${SEATS_TOTAL} человек`,
     extraTitle: "Оплачивается отдельно",
     extra:
       "Подписки, API и токены. В первый день разбираем инструментарий и считаем стоимость под ваш проект. В среднем около 100 USD.",
