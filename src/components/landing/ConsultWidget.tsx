@@ -56,9 +56,18 @@ export function ConsultWidget() {
   }
 
   return (
-    <div className="fixed bottom-[4.75rem] right-3 z-40 flex flex-col items-end sm:bottom-6">
+    <div className="fixed bottom-[4.75rem] right-3 z-40 flex max-h-[calc(100dvh-8.5rem)] flex-col items-end sm:bottom-6">
       {open ? (
-        <form method="post" action="/api/consult" onSubmit={onSubmit} className="mb-3 w-[calc(100vw-1.5rem)] rounded-3xl border border-white/10 bg-[#0c1218] p-4 shadow-2xl sm:w-[22rem]" noValidate>
+        <form
+          method="post"
+          action="/api/consult"
+          onSubmit={onSubmit}
+          onFocus={(event) => {
+            if (event.target instanceof HTMLElement) event.target.scrollIntoView({ block: "nearest" });
+          }}
+          className="mb-3 min-h-0 w-[calc(100vw-1.5rem)] flex-1 overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-[#0c1218] p-4 shadow-2xl sm:w-[22rem]"
+          noValidate
+        >
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="font-display text-lg text-white">{content.consult.title}</h2>
@@ -88,7 +97,7 @@ export function ConsultWidget() {
           </a>
         </form>
       ) : null}
-      <div className={open ? "flex flex-col items-end" : "consult-float flex flex-col items-end"}>
+      <div className={open ? "flex shrink-0 flex-col items-end" : "consult-float flex shrink-0 flex-col items-end"}>
         {open ? null : (
           <button
             type="button"
