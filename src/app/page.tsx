@@ -83,46 +83,90 @@ function Eyebrow({ children }: { children: string }) {
   return <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{children}</p>;
 }
 
+const heroSpots = ["left-0 top-[4.25rem]", "right-0 top-[6.5rem]", "left-0 top-[10rem]", "right-0 top-[10.6rem]"];
+
+function HeroActions() {
+  return (
+    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+      <CtaLink href="/#register" label="hero-primary" className={cta}>
+        {content.hero.ctaPrimary}
+      </CtaLink>
+      <CtaLink href="/#program" label="hero-program" className={ctaGhost}>
+        {content.hero.ctaSecondary}
+      </CtaLink>
+    </div>
+  );
+}
+
+function HeroFact({ fact, compact = false }: { fact: (typeof content.hero.facts)[number]; compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className="rounded-xl border border-white/15 bg-[#0c1218]/92 px-2.5 py-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.4)] backdrop-blur-md">
+        <p className="text-[11px] font-semibold leading-4 text-white">{fact.value}</p>
+        <p className="mt-0.5 text-[10px] leading-3 text-slate-300">{fact.label}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="holiday-card glass rounded-2xl px-4 py-2.5">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-white">{fact.value}</p>
+        <SenseMark name={fact.mark} />
+      </div>
+      <p className="mt-1 text-xs leading-5 text-slate-400">{fact.label}</p>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
       <FestiveShape src="/images/xmas-gift.png" className="right-0 top-0 w-14 sm:w-24 lg:right-8 lg:top-12 lg:w-44" />
       <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="text-xs font-medium tracking-wide text-red-200 lg:hidden">{content.hero.badgeShort}</p>
+          <p className="relative z-10 text-xs font-medium tracking-wide text-red-200 lg:hidden">{content.hero.badgeShort}</p>
           <div className="hidden max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200 lg:inline-flex">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
             {content.hero.badge}
           </div>
-          <h1 className="font-display mt-4 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white">
+          <h1 className="font-display relative z-10 mt-4 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white [text-shadow:0_2px_16px_rgba(5,7,11,0.85)]">
             Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>
           </h1>
-          <p className="mt-2 max-w-xl text-base leading-6 text-slate-300 sm:text-lg sm:leading-7">
+          <p className="relative z-10 mt-2 max-w-xl text-base leading-6 text-slate-300 [text-shadow:0_2px_16px_rgba(5,7,11,0.9)] sm:text-lg sm:leading-7">
             Вы приходите с <span className="text-white">Вашей задачей</span> —{" "}
             <span className="text-cyan-200">3 дня</span> вместе создаём{" "}
             <span className="text-white">ИИ-агента</span> для её решения, и знание, как создавать их,{" "}
             <span className="text-cyan-200">остаётся у Вас</span>.
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="relative mt-4 hidden gap-2 lg:grid lg:grid-cols-2">
             {content.hero.facts.map((fact) => (
-              <div key={fact.value} className="holiday-card glass rounded-2xl px-4 py-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-sm font-medium text-white">{fact.value}</p>
-                  <SenseMark name={fact.mark} />
-                </div>
-                <p className="mt-1 text-xs leading-5 text-slate-400">{fact.label}</p>
-              </div>
+              <HeroFact key={fact.value} fact={fact} />
             ))}
           </div>
-          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <CtaLink href="/#register" label="hero-primary" className={cta}>
-              {content.hero.ctaPrimary}
-            </CtaLink>
-            <CtaLink href="/#program" label="hero-program" className={ctaGhost}>
-              {content.hero.ctaSecondary}
-            </CtaLink>
+          <div className="relative z-30 mt-1 lg:hidden">
+            <div className="relative h-[34rem]">
+              <Image
+                src="/images/hero-robot.png"
+                alt=""
+                width={900}
+                height={1200}
+                priority
+                className="pointer-events-none absolute left-1/2 top-0 z-20 h-[33rem] w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)]"
+              />
+              {content.hero.facts.map((fact, index) => (
+                <div key={fact.value} className={`hero-chip absolute z-30 max-w-[8.6rem] ${heroSpots[index]}`}>
+                  <HeroFact fact={fact} compact />
+                </div>
+              ))}
+              <div className="absolute inset-x-0 top-[14.6rem] z-30">
+                <HeroActions />
+              </div>
+            </div>
           </div>
-          <p className="mt-4 max-w-xl text-xs leading-5 text-slate-500">{content.hero.note}</p>
+          <div className="relative z-30 mt-4 hidden lg:block">
+            <HeroActions />
+          </div>
+          <p className="relative z-30 mt-4 max-w-xl text-xs leading-5 text-slate-500">{content.hero.note}</p>
         </div>
         <div className="relative hidden lg:block">
           <div className="orb left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 bg-cyan-400/20" />

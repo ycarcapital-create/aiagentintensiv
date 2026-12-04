@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import Image from "next/image";
 import { CONTACTS } from "@/config";
@@ -13,11 +13,21 @@ const telegramHref = `${CONTACTS.telegramUrl}?text=${encodeURIComponent("Здр�
 
 export function ConsultWidget() {
   const [open, setOpen] = useState(false);
+  const [hint, setHint] = useState(true);
   const [values, setValues] = useState({ name: "", phone: "", email: "", consent: false });
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (window.localStorage.getItem("consult-hint") === "0") setHint(false);
+  }, []);
+
+  function hideHint() {
+    setHint(false);
+    window.localStorage.setItem("consult-hint", "0");
+  }
 
   function update<K extends keyof typeof values>(key: K, value: (typeof values)[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -98,15 +108,25 @@ export function ConsultWidget() {
         </form>
       ) : null}
       <div className={open ? "flex shrink-0 flex-col items-end" : "consult-float flex shrink-0 flex-col items-end"}>
-        {open ? null : (
-          <button
-            type="button"
-            className="relative mb-2 max-w-[11rem] rounded-2xl bg-white px-3 py-2 text-left text-[12px] font-semibold leading-tight text-slate-950 shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
-            onClick={() => setOpen(true)}
-          >
-            {content.consult.button}
-            <span aria-hidden className="absolute -bottom-1.5 right-5 h-3 w-3 rotate-45 bg-white" />
-          </button>
+        {open || !hint ? null : (
+          <div className="relative mb-2 max-w-[12rem]">
+            <button
+              type="button"
+              className="relative rounded-2xl bg-white px-3 py-2 pr-6 text-left text-[12px] font-semibold leading-tight text-slate-950 shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+              onClick={() => setOpen(true)}
+            >
+              {content.consult.button}
+              <span aria-hidden className="absolute -bottom-1.5 right-5 h-3 w-3 rotate-45 bg-white" />
+            </button>
+            <button
+              type="button"
+              aria-label="Скрыть подсказку"
+              className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-xs leading-none text-white shadow"
+              onClick={hideHint}
+            >
+              ×
+            </button>
+          </div>
         )}
         <button
           type="button"
