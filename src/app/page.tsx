@@ -15,15 +15,17 @@ import { Reveal, ScrollProgress } from "@/components/landing/ScrollEffects";
 import { ProgramDays } from "@/components/landing/ProgramDays";
 import { RegisterForms } from "@/components/landing/RegisterForms";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { WinterField } from "@/components/landing/WinterField";
 
 export default function HomePage() {
   return (
     <div id="top" className="relative min-h-screen overflow-x-hidden pb-24 lg:pb-0">
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute inset-0 bg-[#05070b]" />
-        <div className="orb left-[-10%] top-[-8%] h-[28rem] w-[28rem] bg-cyan-400/16" />
-        <div className="orb right-[-8%] top-[12%] h-[24rem] w-[24rem] bg-amber-400/12" />
-        <div className="orb bottom-[8%] left-[30%] h-[22rem] w-[22rem] bg-teal-500/10" />
+        <div className="orb orb-follow left-[-10%] top-[-8%] h-[28rem] w-[28rem] bg-cyan-400/16" />
+        <div className="orb orb-follow right-[-8%] top-[12%] h-[24rem] w-[24rem] bg-amber-400/12" />
+        <div className="orb orb-follow bottom-[8%] left-[30%] h-[22rem] w-[22rem] bg-teal-500/10" />
+        <WinterField />
         <div className="absolute inset-0 grid-fade opacity-70" />
       </div>
 
@@ -56,9 +58,6 @@ export default function HomePage() {
           <Register />
         </Reveal>
         <Reveal>
-          <Path />
-        </Reveal>
-        <Reveal>
           <Faq />
         </Reveal>
         <Reveal>
@@ -81,20 +80,20 @@ function Hero() {
     <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200">
+          <p className="text-xs font-medium tracking-wide text-cyan-200 lg:hidden">{content.hero.badgeShort}</p>
+          <div className="hidden max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200 lg:inline-flex">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
             {content.hero.badge}
           </div>
           <h1 className="font-display mt-4 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white">
-            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>.{" "}
-            <span className="text-cyan-200">Сами</span>
+            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>
           </h1>
           <p className="mt-2 max-w-xl text-base leading-6 text-slate-300 sm:text-lg sm:leading-7">
-            Вы приходите с <span className="text-white">рутинной задачей</span>. Через 3 дня у вас{" "}
-            <span className="text-white">рабочий прототип</span> и навык делать новых. Ведёт{" "}
-            <span className="text-cyan-200">Кирилл Молодой</span>, CEO и основатель ASIMO.BY.
+            Вы приходите с <span className="text-white">Вашей задачей</span> —{" "}
+            <span className="text-cyan-200">3 дня</span> вместе создаём{" "}
+            <span className="text-white">ИИ-агента</span> для её решения, и знание, как создавать их,{" "}
+            <span className="text-cyan-200">остаётся у Вас</span>.
           </p>
-          <PriceOffer className="mt-4" />
           <div className="mt-4 grid grid-cols-2 gap-2">
             {content.hero.facts.map((fact) => (
               <div key={fact.value} className="glass rounded-2xl px-4 py-2.5">
@@ -324,16 +323,7 @@ function Terms() {
           </li>
         ))}
       </ul>
-      <h3 className="font-display mt-10 text-2xl text-white">{content.terms.journeyTitle}</h3>
-      <ol className="mt-5 grid gap-3 md:grid-cols-3">
-        {content.terms.journey.map((step, index) => (
-          <li key={step.day} className="glass rounded-3xl p-5">
-            <p className="font-display text-sm text-cyan-200">0{index + 1}</p>
-            <p className="mt-3 text-base font-medium text-white">{step.day}</p>
-            <p className="mt-2 text-sm leading-6 text-slate-300">{step.text}</p>
-          </li>
-        ))}
-      </ol>
+      <Path />
     </section>
   );
 }
@@ -364,7 +354,7 @@ function Register() {
 
 function Path() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div className="mt-12">
       <Eyebrow>{content.path.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.path.title}</h2>
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -391,7 +381,7 @@ function Path() {
           </ol>
         </article>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -431,7 +421,7 @@ function Footer() {
     <footer className="border-t border-white/5">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <Image src="/images/asimo-logo.png" alt={content.brand} width={1075} height={259} className="logo-blend h-8 w-auto" />
+          <Image src="/images/asimo-logo.png" alt={content.brand} width={150} height={34} className="logo-blend h-8 w-auto" />
           <p className="mt-4 text-sm text-slate-400">{content.footer.organizer}</p>
           <p className="mt-4 text-xs text-slate-500">{content.footer.copyright}</p>
         </div>

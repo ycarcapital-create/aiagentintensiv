@@ -60,6 +60,10 @@ body {
   pointer-events: none;
 }
 
+.orb-follow {
+  translate: calc(var(--snow-x, 0) * 22px) calc(var(--snow-y, 0) * 14px);
+}
+
 .glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035));
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -141,6 +145,10 @@ body {
   .rise {
     opacity: 1;
     transform: none;
+  }
+
+  .orb-follow {
+    translate: none;
   }
 }
 

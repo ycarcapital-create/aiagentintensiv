@@ -16,9 +16,9 @@ export function Header() {
           <Image
             src="/images/asimo-logo.png"
             alt={content.brand}
-            width={1075}
-            height={259}
-            className="logo-blend h-8 w-auto sm:h-10"
+            width={190}
+            height={44}
+            className="logo-blend h-7 w-auto sm:h-10"
             priority
           />
         </Link>
