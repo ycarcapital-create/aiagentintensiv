@@ -356,22 +356,24 @@ function Terms() {
 function Register() {
   return (
     <section id="register" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <Eyebrow>{content.register.eyebrow}</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
-          {content.register.title}
-        </h2>
-          <PriceOffer className="mt-4" />
-          <p className="mt-4 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-medium text-cyan-200">
+      <div className="grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+        <div className="contents lg:block">
+          <div className="order-1">
+            <Eyebrow>{content.register.eyebrow}</Eyebrow>
+            <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.register.title}</h2>
+          </div>
+          <PriceOffer className="order-3 lg:mt-4" />
+          <p className="order-2 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-medium text-cyan-200 lg:mt-4">
             {content.register.when}
           </p>
-          <article className="glass mt-6 rounded-3xl p-5">
+          <article className="glass order-5 rounded-3xl p-5 lg:mt-6">
             <h3 className="text-sm font-medium text-amber-100">{content.register.extraTitle}</h3>
             <p className="mt-2 text-sm leading-6 text-slate-300">{content.register.extra}</p>
           </article>
         </div>
-        <RegisterForms />
+        <div className="order-4">
+          <RegisterForms />
+        </div>
       </div>
     </section>
   );
