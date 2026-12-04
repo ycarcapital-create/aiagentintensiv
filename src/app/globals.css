@@ -147,7 +147,8 @@ body {
   .holiday-card,
   .sense-mark,
   .festive-drift,
-  .consult-wave {
+  .consult-wave,
+  .consult-float {
     animation: none;
   }
 
@@ -302,8 +303,22 @@ body {
 }
 
 .consult-wave {
-  transform-origin: 70% 80%;
-  animation: consult-wave 2.6s ease-in-out infinite;
+  transform-origin: 28% 88%;
+  animation: consult-wave 2.2s ease-in-out infinite;
+}
+
+@keyframes consult-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.consult-float {
+  animation: consult-float 3.4s ease-in-out infinite;
 }
 
 @keyframes festive-drift {

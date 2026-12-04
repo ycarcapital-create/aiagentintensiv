@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import Image from "next/image";
 import { CONTACTS } from "@/config";
 import { content } from "@/content";
 import { primaryButtonWide, secondaryButtonWide } from "@/components/landing/classes";
@@ -87,22 +88,43 @@ export function ConsultWidget() {
           </a>
         </form>
       ) : null}
-      <button
-        type="button"
-        className={`${open ? "" : "consult-wave"} flex h-36 w-36 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-full bg-white px-1.5 text-center text-[11px] font-semibold leading-[1.15] text-slate-950 shadow-[0_12px_32px_rgba(0,0,0,0.35)]`}
-        aria-label={content.consult.button}
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span aria-hidden className="text-2xl leading-none">
-          👋
-        </span>
-        <span>
-          Хотите
-          <br />
-          проконсультироваться?
-        </span>
-      </button>
+      <div className={open ? "flex flex-col items-end" : "consult-float flex flex-col items-end"}>
+        {open ? null : (
+          <button
+            type="button"
+            className="relative mb-2 max-w-[11rem] rounded-2xl bg-white px-3 py-2 text-left text-[12px] font-semibold leading-tight text-slate-950 shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+            onClick={() => setOpen(true)}
+          >
+            {content.consult.button}
+            <span aria-hidden className="absolute -bottom-1.5 right-5 h-3 w-3 rotate-45 bg-white" />
+          </button>
+        )}
+        <button
+          type="button"
+          className="relative h-[4.5rem] w-[4.5rem]"
+          aria-label={content.consult.button}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <Image src="/images/xmas-bauble.png" alt="" width={72} height={72} className="h-full w-full object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.45)]" />
+          <WavingHand />
+        </button>
+      </div>
     </div>
+  );
+}
+
+function WavingHand() {
+  return (
+    <svg viewBox="0 0 78 96" className="consult-wave pointer-events-none absolute bottom-1 right-0 h-11 w-9" aria-hidden>
+      <g fill="#fff7e8" stroke="#c8922a" strokeWidth="2.2" strokeLinejoin="round">
+        <rect x="18" y="16" width="11" height="40" rx="5.5" />
+        <rect x="31" y="8" width="11" height="48" rx="5.5" />
+        <rect x="44" y="14" width="11" height="42" rx="5.5" />
+        <rect x="56" y="24" width="10" height="32" rx="5" />
+        <ellipse cx="14" cy="58" rx="9" ry="13" transform="rotate(-38 14 58)" />
+        <path d="M16 50h46c3 0 6 4 6 10 0 16-8 28-24 30-16 2-28-8-30-22-1-8 1-14 2-18z" />
+      </g>
+    </svg>
   );
 }
