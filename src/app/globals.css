@@ -144,7 +144,9 @@ body {
   .pulse-dot,
   .pipeline-line,
   .holiday-mark,
-  .holiday-card {
+  .holiday-card,
+  .sense-mark,
+  .festive-drift {
     animation: none;
   }
 
@@ -256,6 +258,33 @@ body {
 .holiday-tree {
   color: #2ee9d0;
   animation: gift-bob 3.8s ease-in-out infinite;
+}
+
+.sense-mark {
+  display: inline-flex;
+  flex: none;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.35));
+  animation: gift-bob 4.6s ease-in-out infinite;
+}
+
+.festive-follow {
+  z-index: 0;
+  translate: calc(var(--snow-x, 0) * 14px) calc(var(--snow-y, 0) * 10px);
+}
+
+.festive-drift {
+  animation: festive-drift 9s ease-in-out infinite;
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes festive-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
 }
 
 .holiday-card {

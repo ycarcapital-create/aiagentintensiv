@@ -9,8 +9,9 @@ const ctaGhost = `${secondaryButton} w-full sm:w-auto`;
 import { CaseCarousel } from "@/components/landing/CaseCarousel";
 import { CtaLink } from "@/components/landing/CtaLink";
 import { FaqList } from "@/components/landing/FaqList";
+import { FestiveShape } from "@/components/landing/FestiveShape";
 import { Header } from "@/components/landing/Header";
-import { HolidayMark, holidayKind } from "@/components/landing/HolidayMark";
+import { SenseMark } from "@/components/landing/SenseMark";
 import { PriceOffer } from "@/components/landing/PriceOffer";
 import { Reveal, ScrollProgress } from "@/components/landing/ScrollEffects";
 import { ProgramDays } from "@/components/landing/ProgramDays";
@@ -28,6 +29,9 @@ export default function HomePage() {
         <div className="orb orb-follow bottom-[8%] left-[30%] h-[22rem] w-[22rem] bg-teal-500/10" />
         <div className="orb orb-follow bottom-[-8%] right-[6%] h-[20rem] w-[20rem] bg-[#e23d3d]/16" />
         <WinterField />
+        <FestiveShape src="/images/xmas-bauble.png" className="-left-28 top-[18%] hidden w-44 xl:block" />
+        <FestiveShape src="/images/xmas-star.png" className="-right-28 top-[52%] hidden w-48 xl:block" />
+        <FestiveShape src="/images/xmas-snow.png" className="-left-24 bottom-24 hidden w-36 xl:block" />
         <div className="absolute inset-0 grid-fade opacity-70" />
       </div>
 
@@ -80,7 +84,8 @@ function Eyebrow({ children }: { children: string }) {
 function Hero() {
   return (
     <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <FestiveShape src="/images/xmas-gift.png" className="right-0 top-0 w-14 sm:w-24 lg:right-8 lg:top-12 lg:w-44" />
+      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <p className="text-xs font-medium tracking-wide text-red-200 lg:hidden">{content.hero.badgeShort}</p>
           <div className="hidden max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200 lg:inline-flex">
@@ -97,11 +102,11 @@ function Hero() {
             <span className="text-cyan-200">остаётся у Вас</span>.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {content.hero.facts.map((fact, index) => (
+            {content.hero.facts.map((fact) => (
               <div key={fact.value} className="holiday-card glass rounded-2xl px-4 py-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-medium text-white">{fact.value}</p>
-                  <HolidayMark kind={holidayKind(index)} delay={index * 0.2} />
+                  <SenseMark name={fact.mark} />
                 </div>
                 <p className="mt-1 text-xs leading-5 text-slate-400">{fact.label}</p>
               </div>
@@ -141,8 +146,9 @@ function Hero() {
 
 function Pain() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div className="max-w-2xl">
+    <section className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <FestiveShape src="/images/xmas-bell.png" className="right-0 top-0 w-14 sm:w-28" />
+      <div className="relative z-10 max-w-2xl">
         <Eyebrow>{content.pain.eyebrow}</Eyebrow>
         <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
           Пока вы читаете про AI, <span className="text-cyan-200">конкуренты уже автоматизируют рутину</span>
@@ -152,9 +158,12 @@ function Pain() {
         {content.pain.cards.map((card) => (
           <article key={card.title} className="glass overflow-hidden rounded-3xl">
             <Image src={card.image} alt={card.alt} width={640} height={640} className="h-40 w-full object-cover" />
-            <div className="p-5">
-              <h3 className="font-display text-lg text-white">{card.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
+            <div className="flex items-start justify-between gap-3 p-5">
+              <div>
+                <h3 className="font-display text-lg text-white">{card.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
+              </div>
+              <SenseMark name={card.mark} />
             </div>
           </article>
         ))}
@@ -171,16 +180,18 @@ function Pain() {
 
 function Result() {
   return (
-    <section id="result" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <section id="result" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <FestiveShape src="/images/xmas-snow.png" className="right-0 top-0 w-14 sm:w-28" />
+      <div className="relative z-10">
       <Eyebrow>{content.result.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">
         Что у вас будет <span className="text-cyan-200">через 3 дня</span>
       </h2>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.result.items.map((item, index) => (
-          <li key={item} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
-            <HolidayMark kind={holidayKind(index + 1)} delay={index * 0.18} />
-            {item}
+        {content.result.items.map((item) => (
+          <li key={item.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
+            <SenseMark name={item.mark} />
+            {item.text}
           </li>
         ))}
       </ul>
@@ -188,6 +199,7 @@ function Result() {
       <CtaLink href="/#register" label="result" className={`${cta} mt-6`}>
         {content.result.cta}
       </CtaLink>
+      </div>
     </section>
   );
 }
@@ -235,7 +247,9 @@ function Audience() {
 
 function Program() {
   return (
-    <section id="program" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <section id="program" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <FestiveShape src="/images/xmas-star.png" className="right-0 top-0 w-14 sm:w-28" />
+      <div className="relative z-10">
       <Eyebrow>{content.program.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.program.title}</h2>
       <ProgramDays />
@@ -243,6 +257,7 @@ function Program() {
       <CtaLink href="/#register" label="program" className={`${cta} mt-6`}>
         {content.program.cta}
       </CtaLink>
+      </div>
     </section>
   );
 }
@@ -269,10 +284,10 @@ function Expert() {
           <p className="font-display mt-6 text-3xl text-white">{content.expert.name}</p>
           <p className="mt-3 text-lg text-cyan-200">{content.expert.role}</p>
           <ul className="mt-6 grid gap-3">
-            {content.expert.facts.map((fact, index) => (
-              <li key={fact} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm text-slate-200">
-                <HolidayMark kind={holidayKind(index + 2)} delay={index * 0.16} />
-                {fact}
+            {content.expert.facts.map((fact) => (
+              <li key={fact.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm text-slate-200">
+                <SenseMark name={fact.mark} />
+                {fact.text}
               </li>
             ))}
           </ul>
@@ -317,18 +332,21 @@ function Cases() {
 
 function Terms() {
   return (
-    <section id="terms" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <section id="terms" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <FestiveShape src="/images/xmas-gift.png" className="right-0 top-0 w-14 sm:w-28" />
+      <div className="relative z-10">
       <Eyebrow>{content.terms.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.terms.title}</h2>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.terms.items.map((item, index) => (
-          <li key={item} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
-            <HolidayMark kind={holidayKind(index)} delay={index * 0.15} />
-            {item}
+        {content.terms.items.map((item) => (
+          <li key={item.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
+            <SenseMark name={item.mark} />
+            {item.text}
           </li>
         ))}
       </ul>
       <Path />
+      </div>
     </section>
   );
 }
@@ -403,7 +421,8 @@ function Faq() {
 function FinalCta() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="glass glass-holly rounded-[2rem] px-6 py-10 sm:px-10">
+      <div className="glass glass-holly relative overflow-visible rounded-[2rem] px-6 py-10 sm:px-10">
+        <FestiveShape src="/images/xmas-bauble.png" className="-right-2 -top-8 w-16 sm:w-28" />
         <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">
           Через 3 дня у вас будет <span className="text-cyan-200">агент</span>. Или ещё одна вкладка с идеями
         </h2>
