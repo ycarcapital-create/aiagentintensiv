@@ -69,6 +69,7 @@ export const content = {
     price,
     until: offerUntil,
     line: `Только до ${offerUntil}. Успейте купить в этом году.`,
+    save: `${FULL_PRICE_BYN - PRICE_BYN} BYN`,
   },
   hero: {
     badge: `Офлайн • ${CITY} • начало ${start} по ${end} ${EVENT_DAYS[0].slice(0, 4)} • ${hours} • всего ${SEATS_TOTAL} мест`,

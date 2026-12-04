@@ -10,6 +10,7 @@ type Flake = {
   vy: number;
   a: number;
   gold: boolean;
+  berry: boolean;
   star: boolean;
 };
 
@@ -36,7 +37,8 @@ export function WinterField() {
       vx: Math.random() * 0.22 - 0.11,
       vy: Math.random() * 0.38 + 0.12,
       a: Math.random() * 0.38 + 0.14,
-      gold: Math.random() > 0.84,
+      gold: Math.random() > 0.86,
+      berry: Math.random() > 0.88,
       star: Math.random() > 0.93,
     });
 
@@ -95,7 +97,11 @@ export function WinterField() {
 
         const x = flake.x + shiftX;
         const y = flake.y + shiftY;
-        context.strokeStyle = flake.gold ? `rgba(240,180,41,${flake.a})` : `rgba(236,246,255,${flake.a})`;
+        context.strokeStyle = flake.berry
+          ? `rgba(226,61,61,${Math.min(flake.a + 0.2, 0.85)})`
+          : flake.gold
+            ? `rgba(240,180,41,${flake.a})`
+            : `rgba(236,246,255,${flake.a})`;
         context.fillStyle = context.strokeStyle;
         context.lineWidth = 0.8;
         if (flake.star) drawStar(x, y, flake.r + 1.4);

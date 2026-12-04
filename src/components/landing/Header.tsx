@@ -10,7 +10,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/5 bg-[#05070b]/95">
+    <header className="sticky top-0 z-30 border-b border-[#e23d3d]/25 bg-[#05070b]/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6">
         <Link href="/#top" className="shrink-0">
           <Image

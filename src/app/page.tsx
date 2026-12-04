@@ -25,6 +25,7 @@ export default function HomePage() {
         <div className="orb orb-follow left-[-10%] top-[-8%] h-[28rem] w-[28rem] bg-cyan-400/16" />
         <div className="orb orb-follow right-[-8%] top-[12%] h-[24rem] w-[24rem] bg-amber-400/12" />
         <div className="orb orb-follow bottom-[8%] left-[30%] h-[22rem] w-[22rem] bg-teal-500/10" />
+        <div className="orb orb-follow bottom-[-8%] right-[6%] h-[20rem] w-[20rem] bg-[#e23d3d]/16" />
         <WinterField />
         <div className="absolute inset-0 grid-fade opacity-70" />
       </div>
@@ -80,7 +81,7 @@ function Hero() {
     <section id="hero" className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:pb-28 lg:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="text-xs font-medium tracking-wide text-cyan-200 lg:hidden">{content.hero.badgeShort}</p>
+          <p className="text-xs font-medium tracking-wide text-red-200 lg:hidden">{content.hero.badgeShort}</p>
           <div className="hidden max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200 lg:inline-flex">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
             {content.hero.badge}
@@ -247,7 +248,7 @@ function Expert() {
     <section id="expert" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative mx-auto w-full max-w-md">
-          <div className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-cyan-400/25 via-transparent to-amber-400/25 blur-2xl" />
+          <div className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-cyan-400/25 via-transparent to-[#e23d3d]/25 blur-2xl" />
           <div className="glow-border relative overflow-hidden rounded-[2rem] bg-black">
             <Image
               src="/images/speaker.webp"
@@ -398,7 +399,7 @@ function Faq() {
 function FinalCta() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="glass rounded-[2rem] px-6 py-10 sm:px-10">
+      <div className="glass glass-holly rounded-[2rem] px-6 py-10 sm:px-10">
         <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">
           Через 3 дня у вас будет <span className="text-cyan-200">агент</span>. Или ещё одна вкладка с идеями
         </h2>
