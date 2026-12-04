@@ -19,6 +19,11 @@ export const SEATS_TOTAL = 10;
 export const PAYMENT_URL =
   "https://checkout.paypro.by/v2/confirm_order/prd_0461542b77e6b088/228";
 
+/** Shop id из ссылки PayPro. Секрет магазина только в PAYPRO_SECRET, не здесь. */
+export const PAYPRO_SHOP_ID = "228";
+
+export const SITE_URL = "https://aiagentintensiv.vercel.app";
+
 export const ORGANIZER = {
   name: "ООО «АЙКАР ФАУНДЕР»",
   unp: "193798998",

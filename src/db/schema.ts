@@ -13,6 +13,23 @@ export const leads = pgTable("leads", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+export const consultations = pgTable("consultations", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  phone: varchar("phone", { length: 40 }).notNull(),
+  email: varchar("email", { length: 200 }).notNull(),
+  consent: boolean("consent").notNull(),
+  source: varchar("source", { length: 500 }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const paymentEvents = pgTable("payment_events", {
+  id: serial("id").primaryKey(),
+  eventKey: varchar("event_key", { length: 180 }).notNull().unique(),
+  status: varchar("status", { length: 40 }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export const legalLeads = pgTable("legal_leads", {
   id: serial("id").primaryKey(),
   orgName: varchar("org_name", { length: 300 }).notNull(),

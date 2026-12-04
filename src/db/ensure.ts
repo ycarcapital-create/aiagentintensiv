@@ -32,6 +32,27 @@ async function createLeadTables(): Promise<void> {
   `);
 
   await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS consultations (
+      id serial PRIMARY KEY,
+      name varchar(120) NOT NULL,
+      phone varchar(40) NOT NULL,
+      email varchar(200) NOT NULL,
+      consent boolean NOT NULL,
+      source varchar(500),
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS payment_events (
+      id serial PRIMARY KEY,
+      event_key varchar(180) NOT NULL UNIQUE,
+      status varchar(40) NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `);
+
+  await db.execute(sql`
     CREATE TABLE IF NOT EXISTS legal_leads (
       id serial PRIMARY KEY,
       org_name varchar(300) NOT NULL,

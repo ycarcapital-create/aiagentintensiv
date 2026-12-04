@@ -10,6 +10,7 @@ const inputClass =
 export function Field({
   label,
   name,
+  id,
   value,
   onChange,
   error,
@@ -23,6 +24,7 @@ export function Field({
 }: {
   label: string;
   name: string;
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   error?: string;
@@ -35,14 +37,15 @@ export function Field({
   max?: number;
 }) {
   const hint = required ? content.register.fields.required : content.register.fields.optional;
+  const fieldId = id ?? name;
   return (
-    <label className="grid gap-2 text-sm" htmlFor={name}>
+    <label className="grid gap-2 text-sm" htmlFor={fieldId}>
       <span className="flex items-center justify-between text-slate-300">
         {label}
         <span className="text-[11px] uppercase tracking-wider text-slate-500">{hint}</span>
       </span>
       <input
-        id={name}
+        id={fieldId}
         name={name}
         type={type}
         min={min}
@@ -53,12 +56,12 @@ export function Field({
         placeholder={placeholder}
         required={required}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${name}-error` : undefined}
+        aria-describedby={error ? `${fieldId}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
         className={`${inputClass} ${error ? "border-red-400/50" : "border-white/10"}`}
       />
       {error ? (
-        <span id={`${name}-error`} className="text-xs text-red-300">
+        <span id={`${fieldId}-error`} className="text-xs text-red-300">
           {error}
         </span>
       ) : null}
@@ -115,15 +118,18 @@ export function Consent({
   checked,
   onChange,
   error,
+  id = "consent",
 }: {
   checked: boolean;
   onChange: (value: boolean) => void;
   error?: string;
+  id?: string;
 }) {
   return (
     <div className="grid gap-2">
-      <label className="flex items-start gap-3 text-sm text-slate-300">
+      <label className="flex items-start gap-3 text-sm text-slate-300" htmlFor={id}>
         <input
+          id={id}
           type="checkbox"
           name="consent"
           checked={checked}

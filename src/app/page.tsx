@@ -7,6 +7,7 @@ import { primaryButton, secondaryButton } from "@/components/landing/classes";
 const cta = `${primaryButton} w-full sm:w-auto`;
 const ctaGhost = `${secondaryButton} w-full sm:w-auto`;
 import { CaseCarousel } from "@/components/landing/CaseCarousel";
+import { ConsultWidget } from "@/components/landing/ConsultWidget";
 import { CtaLink } from "@/components/landing/CtaLink";
 import { FaqList } from "@/components/landing/FaqList";
 import { FestiveShape } from "@/components/landing/FestiveShape";
@@ -72,6 +73,7 @@ export default function HomePage() {
         {/* Отзывы: блок скрыт, пока нет подтверждённых отзывов участников. */}
       </main>
       <Footer />
+      <ConsultWidget />
       <StickyCta />
     </div>
   );

@@ -3,6 +3,7 @@ import { getDb } from "@/db";
 import { leads } from "@/db/schema";
 import { attribution, isHoneypotTripped, normalizeIndividual, validateIndividual } from "@/lib/leads";
 import { allowRequest, getClientKey } from "@/lib/rate-limit";
+import { createPaymentUrl, siteOrigin } from "@/lib/paypro";
 import { individualMessage, sendTelegramHtml } from "@/lib/telegram";
 import { NextResponse } from "next/server";
 
@@ -40,14 +41,27 @@ export async function POST(request: Request) {
 
   try {
     await ensureLeadTables();
-    await getDb().insert(leads).values({
-      name: input.name,
-      contact: input.contact,
-      email: input.email || null,
-      process: input.process || null,
-      consent: true,
-      source: attribution(input) || null,
-    });
+    const inserted = await getDb()
+      .insert(leads)
+      .values({
+        name: input.name,
+        contact: input.contact,
+        email: input.email || null,
+        process: input.process || null,
+        consent: true,
+        source: attribution(input) || null,
+      })
+      .returning({ id: leads.id });
+    const leadId = inserted[0]?.id;
+    if (!leadId) throw new Error("lead id missing");
+
+    const telegram = await sendTelegramHtml(individualMessage(input));
+    if (!telegram.ok) {
+      console.error("Individual lead saved, Telegram notification was not delivered");
+    }
+
+    const paymentUrl = await createPaymentUrl(input, leadId, siteOrigin(request));
+    return NextResponse.json({ ok: true, paymentUrl });
   } catch (error) {
     logSafe(error);
     return NextResponse.json(
@@ -55,11 +69,4 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
-
-  const telegram = await sendTelegramHtml(individualMessage(input));
-  if (!telegram.ok) {
-    console.error("Individual lead saved, Telegram notification was not delivered");
-  }
-
-  return NextResponse.json({ ok: true });
 }

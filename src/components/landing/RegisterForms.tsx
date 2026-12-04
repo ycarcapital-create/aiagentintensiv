@@ -117,7 +117,7 @@ function IndividualForm() {
         body: JSON.stringify(payload),
       });
       const data = (await response.json().catch(() => null)) as
-        | { ok?: boolean; message?: string; errors?: FieldErrors }
+        | { ok?: boolean; message?: string; errors?: FieldErrors; paymentUrl?: string }
         | null;
 
       if (!response.ok || !data?.ok) {
@@ -129,7 +129,8 @@ function IndividualForm() {
 
       track("lead_submit", { kind: "individual" });
       track("payment_redirect", { kind: "individual" });
-      window.location.assign(PAYMENT_URL);
+      const paymentUrl = typeof data.paymentUrl === "string" && data.paymentUrl.startsWith("https://") ? data.paymentUrl : PAYMENT_URL;
+      window.location.assign(paymentUrl);
     } catch {
       setStatus("error");
       setMessage(content.register.errorGeneric);

@@ -1,5 +1,5 @@
 import { PRICE_BYN } from "@/config";
-import type { IndividualLead, LegalLead } from "@/lib/leads";
+import type { ConsultLead, IndividualLead, LegalLead } from "@/lib/leads";
 import { attribution } from "@/lib/leads";
 import { clip, escapeHtml } from "@/lib/text";
 
@@ -67,6 +67,20 @@ export function legalMessage(input: LegalLead): string {
     "Статус: ждёт договор и счёт",
   ].join("\n");
 
+  return limit(text);
+}
+
+export function consultMessage(input: ConsultLead): string {
+  const text = [
+    "Интенсив «AI-агент за 3 дня»",
+    "💬 <b>Запрос консультации</b>",
+    "",
+    line("Имя", input.name),
+    line("Телефон", input.phone),
+    line("Email", input.email),
+    line("Источник", attribution(input) || "не указан"),
+    line("Время", `${minskNow()} (Europe/Minsk)`),
+  ].join("\n");
   return limit(text);
 }
 

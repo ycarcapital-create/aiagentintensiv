@@ -49,7 +49,7 @@ function telegramIsValid(value: string): boolean {
   return /^[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(username);
 }
 
-function phoneIsValid(value: string): boolean {
+export function phoneIsValid(value: string): boolean {
   const digits = value.replace(/\D/g, "");
   return digits.length >= 10 && digits.length <= 15;
 }
@@ -145,6 +145,45 @@ export function validateLegal(input: LegalLead): FieldErrors {
   if (!input.consent) errors.consent = "Нужно согласие на обработку персональных данных";
 
   return errors;
+}
+
+export type ConsultLead = {
+  name: string;
+  phone: string;
+  email: string;
+  consent: boolean;
+  utm: string;
+  referrer: string;
+};
+
+export function normalizeConsult(raw: unknown): ConsultLead {
+  const data = asRecord(raw);
+  return {
+    name: cleanLine(data.name, 120),
+    phone: cleanLine(data.phone, 40),
+    email: cleanLine(data.email, 200).toLowerCase(),
+    consent: readConsent(data.consent),
+    utm: cleanLine(data.utm, 300),
+    referrer: cleanLine(data.referrer, 300),
+  };
+}
+
+export function validateConsult(input: ConsultLead): FieldErrors {
+  const errors: FieldErrors = {};
+  if (!input.name) errors.name = "Укажите имя";
+  else if (!NAME_RE.test(input.name)) errors.name = "Имя может содержать только буквы, пробелы и дефис";
+  if (!input.phone) errors.phone = "Укажите телефон";
+  else if (!phoneIsValid(input.phone)) errors.phone = "Укажите номер телефона";
+  if (!EMAIL_RE.test(input.email)) errors.email = "Укажите корректный email";
+  if (!input.consent) errors.consent = "Нужно согласие на обработку персональных данных";
+  return errors;
+}
+
+export function payproCustomer(input: IndividualLead): { first_name: string; email?: string; phone?: string } {
+  const customer: { first_name: string; email?: string; phone?: string } = { first_name: input.name };
+  if (input.email) customer.email = input.email;
+  if (phoneIsValid(input.contact) && !telegramIsValid(input.contact)) customer.phone = input.contact.trim();
+  return customer;
 }
 
 export function isHoneypotTripped(raw: unknown): boolean {
