@@ -145,7 +145,7 @@ function Hero() {
             ))}
           </div>
           <div className="relative z-30 mt-1 lg:hidden">
-            <div className="relative h-[34rem]">
+            <div className="relative h-[22rem]">
               <PinnedRobot />
               {content.hero.facts.map((fact, index) => (
                 <div key={fact.value} className={`hero-chip absolute z-30 max-w-[8.6rem] ${heroSpots[index]}`}>
@@ -154,13 +154,14 @@ function Hero() {
               ))}
               <div className="absolute inset-x-0 top-[14.6rem] z-30">
                 <HeroActions />
+                <p className="mt-3 text-xs leading-5 text-slate-500">{content.hero.note}</p>
               </div>
             </div>
           </div>
           <div className="relative z-30 mt-4 hidden lg:block">
             <HeroActions />
           </div>
-          <p className="relative z-30 mt-4 max-w-xl text-xs leading-5 text-slate-500">{content.hero.note}</p>
+          <p className="relative z-30 mt-4 hidden max-w-xl text-xs leading-5 text-slate-500 lg:block">{content.hero.note}</p>
         </div>
         <div className="relative hidden lg:block">
           <div className="orb left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 bg-cyan-400/20" />
