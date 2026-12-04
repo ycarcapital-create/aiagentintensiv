@@ -378,7 +378,7 @@ export const content = {
     back: "На главную",
   },
   consult: {
-    button: "Получить консультацию",
+    button: "Хотите проконсультироваться?",
     title: "Консультация",
     text: "Оставьте контакты — или сразу напишите в Telegram.",
     telegram: "Написать в Telegram",

@@ -55,7 +55,7 @@ export function ConsultWidget() {
   }
 
   return (
-    <div className="fixed bottom-24 left-3 z-40 sm:bottom-6">
+    <div className="fixed bottom-[4.75rem] right-3 z-40 flex flex-col items-end sm:bottom-6">
       {open ? (
         <form method="post" action="/api/consult" onSubmit={onSubmit} className="mb-3 w-[calc(100vw-1.5rem)] rounded-3xl border border-white/10 bg-[#0c1218] p-4 shadow-2xl sm:w-[22rem]" noValidate>
           <div className="flex items-start justify-between gap-3">
@@ -89,11 +89,19 @@ export function ConsultWidget() {
       ) : null}
       <button
         type="button"
-        className="rounded-full bg-white px-4 py-3 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+        className={`${open ? "" : "consult-wave"} flex h-36 w-36 flex-col items-center justify-center gap-0.5 overflow-hidden rounded-full bg-white px-1.5 text-center text-[11px] font-semibold leading-[1.15] text-slate-950 shadow-[0_12px_32px_rgba(0,0,0,0.35)]`}
+        aria-label={content.consult.button}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        {content.consult.button}
+        <span aria-hidden className="text-2xl leading-none">
+          👋
+        </span>
+        <span>
+          Хотите
+          <br />
+          проконсультироваться?
+        </span>
       </button>
     </div>
   );
