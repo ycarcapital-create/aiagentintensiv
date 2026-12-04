@@ -10,6 +10,7 @@ import { CaseCarousel } from "@/components/landing/CaseCarousel";
 import { CtaLink } from "@/components/landing/CtaLink";
 import { FaqList } from "@/components/landing/FaqList";
 import { Header } from "@/components/landing/Header";
+import { HolidayMark, holidayKind } from "@/components/landing/HolidayMark";
 import { PriceOffer } from "@/components/landing/PriceOffer";
 import { Reveal, ScrollProgress } from "@/components/landing/ScrollEffects";
 import { ProgramDays } from "@/components/landing/ProgramDays";
@@ -96,9 +97,12 @@ function Hero() {
             <span className="text-cyan-200">остаётся у Вас</span>.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {content.hero.facts.map((fact) => (
-              <div key={fact.value} className="glass rounded-2xl px-4 py-2.5">
-                <p className="text-sm font-medium text-white">{fact.value}</p>
+            {content.hero.facts.map((fact, index) => (
+              <div key={fact.value} className="holiday-card glass rounded-2xl px-4 py-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm font-medium text-white">{fact.value}</p>
+                  <HolidayMark kind={holidayKind(index)} delay={index * 0.2} />
+                </div>
                 <p className="mt-1 text-xs leading-5 text-slate-400">{fact.label}</p>
               </div>
             ))}
@@ -173,9 +177,9 @@ function Result() {
         Что у вас будет <span className="text-cyan-200">через 3 дня</span>
       </h2>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.result.items.map((item) => (
-          <li key={item} className="glass flex gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
-            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-300" />
+        {content.result.items.map((item, index) => (
+          <li key={item} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
+            <HolidayMark kind={holidayKind(index + 1)} delay={index * 0.18} />
             {item}
           </li>
         ))}
@@ -265,8 +269,9 @@ function Expert() {
           <p className="font-display mt-6 text-3xl text-white">{content.expert.name}</p>
           <p className="mt-3 text-lg text-cyan-200">{content.expert.role}</p>
           <ul className="mt-6 grid gap-3">
-            {content.expert.facts.map((fact) => (
-              <li key={fact} className="glass rounded-2xl px-4 py-3 text-sm text-slate-200">
+            {content.expert.facts.map((fact, index) => (
+              <li key={fact} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm text-slate-200">
+                <HolidayMark kind={holidayKind(index + 2)} delay={index * 0.16} />
                 {fact}
               </li>
             ))}
@@ -315,11 +320,10 @@ function Terms() {
     <section id="terms" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.terms.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.terms.title}</h2>
-      <PriceOffer className="mt-4" />
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.terms.items.map((item) => (
-          <li key={item} className="glass flex gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
-            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-300" />
+        {content.terms.items.map((item, index) => (
+          <li key={item} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
+            <HolidayMark kind={holidayKind(index)} delay={index * 0.15} />
             {item}
           </li>
         ))}

@@ -142,7 +142,9 @@ body {
 
   .floaty,
   .pulse-dot,
-  .pipeline-line {
+  .pipeline-line,
+  .holiday-mark,
+  .holiday-card {
     animation: none;
   }
 
@@ -184,6 +186,86 @@ body {
   transition:
     opacity 0.65s ease,
     transform 0.65s ease;
+}
+
+@keyframes gift-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes bauble-sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes flake-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holiday-mark {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.holiday-gift {
+  color: #e23d3d;
+  animation: gift-bob 3.2s ease-in-out infinite;
+}
+
+.holiday-star {
+  color: #f0b429;
+  animation: gift-bob 2.8s ease-in-out infinite;
+}
+
+.holiday-snow {
+  color: #f4fbff;
+  animation: flake-spin 16s linear infinite;
+}
+
+.holiday-bauble {
+  color: #e23d3d;
+  transform-origin: top center;
+  animation: bauble-sway 3.4s ease-in-out infinite;
+}
+
+.holiday-bell {
+  color: #f0b429;
+  transform-origin: top center;
+  animation: bauble-sway 2.6s ease-in-out infinite;
+}
+
+.holiday-tree {
+  color: #2ee9d0;
+  animation: gift-bob 3.8s ease-in-out infinite;
+}
+
+.holiday-card {
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .holiday-card:hover {
+    transform: translateY(-4px);
+  }
 }
 
 input,
