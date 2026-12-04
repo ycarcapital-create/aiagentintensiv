@@ -199,12 +199,9 @@ function Pain() {
         {content.pain.cards.map((card) => (
           <article key={card.title} className="glass overflow-hidden rounded-3xl">
             <Image src={card.image} alt={card.alt} width={640} height={640} className="h-40 w-full object-cover" />
-            <div className="flex items-start justify-between gap-3 p-5">
-              <div>
-                <h3 className="font-display text-lg text-white">{card.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
-              </div>
-              <SenseMark name={card.mark} />
+            <div className="p-5">
+              <h3 className="font-display text-lg text-white">{card.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
             </div>
           </article>
         ))}
