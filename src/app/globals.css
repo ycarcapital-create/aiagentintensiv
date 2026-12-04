@@ -48,24 +48,38 @@ body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.6px, transparent 0.65px);
+  background-size: 3px 3px;
 }
 
 .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
+  filter: blur(48px);
   pointer-events: none;
 }
 
+.orb-follow {
+  translate: calc(var(--snow-x, 0) * 22px) calc(var(--snow-y, 0) * 14px);
+}
+
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.035));
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px);
+}
+
+@media (max-width: 1023px) {
+  .glass {
+    background: rgba(8, 12, 16, 0.94);
+  }
+}
+
+.glass-holly {
+  border-color: rgba(226, 61, 61, 0.38);
 }
 
 .glow-border {
@@ -78,7 +92,7 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(46, 233, 208, 0.55), rgba(255, 255, 255, 0.05), rgba(240, 180, 41, 0.4));
+  background: linear-gradient(135deg, rgba(46, 233, 208, 0.55), rgba(226, 61, 61, 0.45), rgba(240, 180, 41, 0.4));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -127,8 +141,237 @@ body {
   animation: floaty 7s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .floaty,
+  .pulse-dot,
+  .pipeline-line,
+  .holiday-mark,
+  .holiday-card,
+  .sense-mark,
+  .festive-drift,
+  .consult-wave,
+  .consult-float,
+  .hero-chip {
+    animation: none;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  .orb-follow {
+    translate: none;
+  }
+}
+
 .pulse-dot {
   animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #2ee9d0, #e23d3d, #f0b429);
+  pointer-events: none;
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.rise.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+
+@keyframes gift-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes bauble-sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes flake-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holiday-mark {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.holiday-gift {
+  color: #e23d3d;
+  animation: gift-bob 3.2s ease-in-out infinite;
+}
+
+.holiday-star {
+  color: #f0b429;
+  animation: gift-bob 2.8s ease-in-out infinite;
+}
+
+.holiday-snow {
+  color: #f4fbff;
+  animation: flake-spin 16s linear infinite;
+}
+
+.holiday-bauble {
+  color: #e23d3d;
+  transform-origin: top center;
+  animation: bauble-sway 3.4s ease-in-out infinite;
+}
+
+.holiday-bell {
+  color: #f0b429;
+  transform-origin: top center;
+  animation: bauble-sway 2.6s ease-in-out infinite;
+}
+
+.holiday-tree {
+  color: #2ee9d0;
+  animation: gift-bob 3.8s ease-in-out infinite;
+}
+
+.sense-mark {
+  display: inline-flex;
+  flex: none;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.35));
+  animation: gift-bob 4.6s ease-in-out infinite;
+}
+
+.festive-follow {
+  z-index: 0;
+  translate: calc(var(--snow-x, 0) * 14px) calc(var(--snow-y, 0) * 10px);
+}
+
+.festive-drift {
+  animation: festive-drift 9s ease-in-out infinite;
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes consult-wave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(16deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.consult-wave {
+  transform-origin: 28% 88%;
+  animation: consult-wave 2.2s ease-in-out infinite;
+}
+
+@keyframes consult-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.consult-float {
+  animation: consult-float 3.4s ease-in-out infinite;
+}
+
+@keyframes hero-chip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-chip {
+  animation: hero-chip 5.6s ease-in-out infinite;
+}
+
+.hero-chip:nth-child(2) {
+  animation-delay: -1.4s;
+}
+
+.hero-chip:nth-child(3) {
+  animation-delay: -2.8s;
+}
+
+.hero-chip:nth-child(4) {
+  animation-delay: -4s;
+}
+
+@keyframes festive-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+.holiday-card {
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .holiday-card:hover {
+    transform: translateY(-4px);
+  }
 }
 
 input,
