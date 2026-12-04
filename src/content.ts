@@ -51,7 +51,8 @@ const offerUntil = formatDay(OFFER_UNTIL, true);
 export const content = {
   meta: {
     title: "AI-агент в вашем бизнесе за 3 дня — офлайн-интенсив в Минске | ASIMO",
-    description: `Офлайн-интенсив в ${CITY}, ${startWithYear}–${endWithYear}: за 3 дня соберёте рабочего AI-агента на своём процессе. Ведёт Кирилл Молодой, ASIMO.BY. ${price}.`,
+    ogTitle: "Постройте своего AI-агента за 3 дня",
+    description: `Приходите со своей задачей: за 3 дня в Минске соберёте ИИ-агента, и умение останется у вас. ${start.split(" ")[0]}–${endWithYear}, до ${SEATS_TOTAL} человек. ${price} до ${offerUntil}.`,
   },
   brand: "ASIMO",
   nav: [

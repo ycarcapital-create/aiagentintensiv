@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Manrope, Unbounded } from "next/font/google";
+import { SITE_URL } from "@/config";
 import { content } from "@/content";
 import "./globals.css";
 
@@ -17,14 +18,24 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: content.meta.title,
   description: content.meta.description,
   icons: { icon: "/images/asimo-logo.png" },
   openGraph: {
-    title: content.meta.title,
+    title: content.meta.ogTitle,
     description: content.meta.description,
     locale: "ru_RU",
     type: "website",
+    url: SITE_URL,
+    siteName: "ASIMO",
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: content.meta.ogTitle }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: content.meta.ogTitle,
+    description: content.meta.description,
+    images: ["/images/og.png"],
   },
 };
 
