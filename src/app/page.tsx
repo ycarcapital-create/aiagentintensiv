@@ -360,8 +360,14 @@ function Program() {
 function Expert() {
   return (
     <section id="expert" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div className="grid items-stretch gap-10 lg:grid-cols-2">
-        <PhotoFrame src="/images/speaker.webp" alt={content.expert.photoAlt} position="object-[center_18%]" />
+      <div className="grid items-center gap-10 lg:grid-cols-[16rem_1fr]">
+        <Image
+          src="/images/speaker.webp"
+          alt={content.expert.photoAlt}
+          width={800}
+          height={1200}
+          className="mx-auto h-auto w-full max-w-[16rem] rounded-[2rem] object-contain"
+        />
         <div className="flex flex-col justify-center">
           <Eyebrow>{content.expert.eyebrow}</Eyebrow>
           <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.expert.title}</h2>
