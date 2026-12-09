@@ -48,6 +48,7 @@ export async function POST(request: Request) {
         contact: input.contact,
         email: input.email || null,
         process: input.process || null,
+        groupSlot: input.group || null,
         consent: true,
         source: attribution(input) || null,
       })

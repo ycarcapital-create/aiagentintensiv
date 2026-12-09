@@ -1,6 +1,6 @@
 import { PRICE_BYN } from "@/config";
 import type { ConsultLead, IndividualLead, LegalLead } from "@/lib/leads";
-import { attribution } from "@/lib/leads";
+import { attribution, groupLabel } from "@/lib/leads";
 import { clip, escapeHtml } from "@/lib/text";
 
 const TELEGRAM_LIMIT = 4096;
@@ -27,14 +27,15 @@ function line(label: string, value: string): string {
 
 export function individualMessage(input: IndividualLead): string {
   const text = [
-    "Интенсив «AI-агент за 3 дня»",
-    "🆕 <b>Интенсив «AI-агент за 3 дня»: новая заявка</b>",
+    "Интенсив «Вайбкодим вашего AI-агента»",
+    "🆕 <b>Интенсив «Вайбкодим вашего AI-агента»: новая заявка</b>",
     "",
     "Тип: физлицо",
     line("Имя", input.name),
     line("Контакт", input.contact),
     line("Email", input.email || "не указано"),
-    line("Процесс", clip(input.process || "не указано", 900)),
+    line("Группа", groupLabel(input.group)),
+    line("Задача", clip(input.process || "не указано", 900)),
     line("Источник", attribution(input) || "не указан"),
     line("Время", `${minskNow()} (Europe/Minsk)`),
     "Статус: отправлен на страницу оплаты",
@@ -46,8 +47,8 @@ export function individualMessage(input: IndividualLead): string {
 export function legalMessage(input: LegalLead): string {
   const amount = input.participants * PRICE_BYN;
   const text = [
-    "Интенсив «AI-агент за 3 дня»",
-    "🏢 <b>Интенсив «AI-агент за 3 дня»: заявка от юрлица</b>",
+    "Интенсив «Вайбкодим вашего AI-агента»",
+    "🏢 <b>Интенсив «Вайбкодим вашего AI-агента»: заявка от юрлица</b>",
     "",
     line("Организация", input.orgName),
     line("УНП", input.unp),
@@ -59,6 +60,7 @@ export function legalMessage(input: LegalLead): string {
     line("Контактное лицо", input.contactName),
     line("Email", input.email),
     line("Телефон", input.phone),
+    line("Группа", groupLabel(input.group)),
     line("Участников", String(input.participants)),
     line("Сумма", `${input.participants} × ${PRICE_BYN} = ${amount} BYN`),
     line("ФИО участников", clip(input.participantNames || "не указано", 900)),
@@ -72,7 +74,7 @@ export function legalMessage(input: LegalLead): string {
 
 export function consultMessage(input: ConsultLead): string {
   const text = [
-    "Интенсив «AI-агент за 3 дня»",
+    "Интенсив «Вайбкодим вашего AI-агента»",
     "💬 <b>Запрос консультации</b>",
     "",
     line("Имя", input.name),

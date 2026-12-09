@@ -56,6 +56,7 @@ export async function POST(request: Request) {
       phone: input.phone,
       participants: input.participants,
       participantNames: input.participantNames || null,
+      groupSlot: input.group || null,
       amountByn: input.participants * PRICE_BYN,
       consent: true,
       source: attribution(input) || null,

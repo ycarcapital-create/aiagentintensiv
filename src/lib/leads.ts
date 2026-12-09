@@ -9,11 +9,14 @@ const UNP_RE = /^\d{9}$/;
 const IBAN_RE = /^BY[A-Z0-9]{26}$/;
 const BIC_RE = /^[A-Z0-9]{8,11}$/;
 
+export type GroupSlot = "morning" | "evening";
+
 export type IndividualLead = {
   name: string;
   contact: string;
   email: string;
   process: string;
+  group: GroupSlot | "";
   consent: boolean;
   utm: string;
   referrer: string;
@@ -33,6 +36,7 @@ export type LegalLead = {
   phone: string;
   participants: number;
   participantNames: string;
+  group: GroupSlot | "";
   consent: boolean;
   utm: string;
   referrer: string;
@@ -70,13 +74,24 @@ function readConsent(value: unknown): boolean {
   return value === true;
 }
 
+function readGroup(value: unknown): GroupSlot | "" {
+  return value === "morning" || value === "evening" ? value : "";
+}
+
+export function groupLabel(group: GroupSlot | ""): string {
+  if (group === "morning") return "утро, 10:00–14:00";
+  if (group === "evening") return "вечер, 15:00–19:00";
+  return "не выбрана";
+}
+
 export function normalizeIndividual(raw: unknown): IndividualLead {
   const data = asRecord(raw);
   return {
     name: cleanLine(data.name, 120),
     contact: cleanLine(data.contact, 160),
     email: cleanLine(data.email, 200).toLowerCase(),
-    process: cleanMultiline(data.process, 2000),
+    process: cleanLine(data.process, 160),
+    group: readGroup(data.group),
     consent: readConsent(data.consent),
     utm: cleanLine(data.utm, 300),
     referrer: cleanLine(data.referrer, 300),
@@ -92,7 +107,11 @@ export function validateIndividual(input: IndividualLead): FieldErrors {
   if (!input.contact) errors.contact = "Укажите Telegram или телефон";
   else if (!contactIsValid(input.contact)) errors.contact = "Укажите никнейм Telegram или номер телефона";
 
-  if (input.email && !EMAIL_RE.test(input.email)) errors.email = "Укажите корректный email";
+  if (!input.email) errors.email = "Укажите email";
+  else if (!EMAIL_RE.test(input.email)) errors.email = "Укажите корректный email";
+
+  if (input.process.length < 2) errors.process = "Опишите задачу в одной строке";
+  if (!input.group) errors.group = "Выберите утреннюю или вечернюю группу";
 
   if (!input.consent) errors.consent = "Нужно согласие на обработку персональных данных";
 
@@ -116,6 +135,7 @@ export function normalizeLegal(raw: unknown): LegalLead {
     phone: cleanLine(data.phone, 160),
     participants: Number.isInteger(participants) ? participants : Number.NaN,
     participantNames: cleanMultiline(data.participantNames, 2000),
+    group: readGroup(data.group),
     consent: readConsent(data.consent),
     utm: cleanLine(data.utm, 300),
     referrer: cleanLine(data.referrer, 300),
@@ -137,6 +157,8 @@ export function validateLegal(input: LegalLead): FieldErrors {
   if (!EMAIL_RE.test(input.email)) errors.email = "Укажите email для договора и счёта";
   if (!input.phone) errors.phone = "Укажите телефон или Telegram";
   else if (!contactIsValid(input.phone)) errors.phone = "Укажите телефон или никнейм Telegram";
+
+  if (!input.group) errors.group = "Выберите утреннюю или вечернюю группу";
 
   if (!Number.isInteger(input.participants) || input.participants < 1 || input.participants > SEATS_TOTAL) {
     errors.participants = `Укажите число участников от 1 до ${SEATS_TOTAL}`;

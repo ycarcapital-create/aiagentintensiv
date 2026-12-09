@@ -45,12 +45,27 @@ export function CaseCarousel() {
           <article
             key={item.title}
             data-case
-            className="glass w-[min(82vw,22rem)] shrink-0 snap-start overflow-hidden rounded-3xl"
+            className="glass grid w-[min(92vw,40rem)] shrink-0 snap-start overflow-hidden rounded-3xl sm:grid-cols-2"
           >
-            <Image src={item.image} alt={item.alt} width={640} height={360} className="h-44 w-full object-cover" />
-            <div className="p-5">
+            <div className="relative h-56 sm:h-full sm:min-h-64">
+              <Image src={item.image} alt={item.alt} fill className="object-cover" sizes="(min-width: 640px) 20rem, 92vw" />
+            </div>
+            <div className="flex flex-col justify-center p-5">
               <h3 className="font-display text-lg text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{item.text}</p>
+              <dl className="mt-4 space-y-3 text-sm leading-6">
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-slate-500">Было</dt>
+                  <dd className="text-slate-300">{item.was}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-cyan-200/80">Сделали</dt>
+                  <dd className="text-slate-300">{item.made}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-amber-100/80">Стало</dt>
+                  <dd className="text-slate-200">{item.became}</dd>
+                </div>
+              </dl>
             </div>
           </article>
         ))}

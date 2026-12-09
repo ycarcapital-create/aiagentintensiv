@@ -74,4 +74,7 @@ async function createLeadTables(): Promise<void> {
       created_at timestamptz NOT NULL DEFAULT now()
     )
   `);
+
+  await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS group_slot varchar(16)`);
+  await db.execute(sql`ALTER TABLE legal_leads ADD COLUMN IF NOT EXISTS group_slot varchar(16)`);
 }

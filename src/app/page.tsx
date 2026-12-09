@@ -45,22 +45,28 @@ export default function HomePage() {
           <Pain />
         </Reveal>
         <Reveal>
+          <Vibe />
+        </Reveal>
+        <Reveal>
           <Result />
         </Reveal>
         <Reveal>
-          <Audience />
+          <Format />
         </Reveal>
         <Reveal>
           <Program />
         </Reveal>
         <Reveal>
-          <Expert />
-        </Reveal>
-        <Reveal>
           <Cases />
         </Reveal>
         <Reveal>
-          <Terms />
+          <Audience />
+        </Reveal>
+        <Reveal>
+          <Expert />
+        </Reveal>
+        <Reveal>
+          <Agency />
         </Reveal>
         <Reveal>
           <Register />
@@ -82,6 +88,14 @@ export default function HomePage() {
 
 function Eyebrow({ children }: { children: string }) {
   return <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">{children}</p>;
+}
+
+function PhotoFrame({ src, alt, position = "object-center" }: { src: string; alt: string; position?: string }) {
+  return (
+    <div className="relative h-72 overflow-hidden rounded-3xl lg:h-auto lg:min-h-72">
+      <Image src={src} alt={alt} fill className={`object-cover ${position}`} sizes="(min-width: 1024px) 40vw, 100vw" />
+    </div>
+  );
 }
 
 const heroSpots = ["left-0 top-[4.25rem]", "right-0 top-[6.5rem]", "left-0 top-[10rem]", "right-0 top-[10.6rem]"];
@@ -125,19 +139,13 @@ function Hero() {
       <FestiveShape src="/images/xmas-gift.png" className="right-0 top-0 w-14 sm:w-24 lg:right-8 lg:top-12 lg:w-44" />
       <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="relative z-10 text-xs font-medium tracking-wide text-red-200 lg:hidden">{content.hero.badgeShort}</p>
-          <div className="hidden max-w-full flex-wrap items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-left text-xs font-medium leading-5 text-cyan-200 lg:inline-flex">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-300" />
-            {content.hero.badge}
-          </div>
-          <h1 className="font-display relative z-10 mt-4 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white [text-shadow:0_2px_16px_rgba(5,7,11,0.85)]">
-            Постройте своего AI-агента <span className="text-cyan-200">за 3 дня</span>
+          <h1 className="font-display relative z-10 max-w-xl text-[clamp(1.65rem,3.5vw,2.7rem)] leading-[1.15] tracking-tight text-white [text-shadow:0_2px_16px_rgba(5,7,11,0.85)]">
+            Вайбкодим вашего AI-агента <span className="text-cyan-200">за 3 дня</span>
           </h1>
           <p className="relative z-10 mt-2 max-w-xl text-base leading-6 text-slate-300 [text-shadow:0_2px_16px_rgba(5,7,11,0.9)] sm:text-lg sm:leading-7">
-            Вы приходите с <span className="text-white">Вашей задачей</span> —{" "}
-            <span className="text-cyan-200">3 дня</span> вместе создаём{" "}
-            <span className="text-white">ИИ-агента</span> для её решения, и знание, как создавать их,{" "}
-            <span className="text-cyan-200">остаётся у Вас</span>.
+            Опишите задачу <span className="text-white">словами</span>, и ИИ напишет код. За три дня вы получите{" "}
+            <span className="text-white">свой сайт</span> и агентов для продаж, заявок, переписки и презентаций.{" "}
+            <span className="text-cyan-200">Без программирования</span>, на вашем ноутбуке.
           </p>
           <div className="relative mt-4 hidden gap-2 lg:grid lg:grid-cols-2">
             {content.hero.facts.map((fact) => (
@@ -145,7 +153,7 @@ function Hero() {
             ))}
           </div>
           <div className="relative z-30 mt-1 lg:hidden">
-            <div className="relative h-[22rem]">
+            <div className="relative h-[26.5rem]">
               <PinnedRobot />
               {content.hero.facts.map((fact, index) => (
                 <div key={fact.value} className={`hero-chip absolute z-30 max-w-[8.6rem] ${heroSpots[index]}`}>
@@ -154,14 +162,14 @@ function Hero() {
               ))}
               <div className="absolute inset-x-0 top-[14.6rem] z-30">
                 <HeroActions />
-                <p className="mt-3 text-xs leading-5 text-slate-500">{content.hero.note}</p>
+                <p className="mt-3 rounded-2xl bg-[#05070b]/80 px-3 py-2 text-xs leading-5 text-slate-200">{content.hero.note}</p>
               </div>
             </div>
           </div>
           <div className="relative z-30 mt-4 hidden lg:block">
             <HeroActions />
           </div>
-          <p className="relative z-30 mt-4 hidden max-w-xl text-xs leading-5 text-slate-500 lg:block">{content.hero.note}</p>
+          <p className="relative z-30 mt-4 hidden max-w-xl text-xs leading-5 text-slate-300 lg:block">{content.hero.note}</p>
         </div>
         <div className="relative hidden lg:block">
           <div className="orb left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 bg-cyan-400/20" />
@@ -189,29 +197,44 @@ function Pain() {
   return (
     <section className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <FestiveShape src="/images/xmas-bell.png" className="right-0 top-0 w-14 sm:w-28" />
-      <div className="relative z-10 max-w-2xl">
-        <Eyebrow>{content.pain.eyebrow}</Eyebrow>
-        <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
-          Пока вы читаете про AI, <span className="text-cyan-200">конкуренты уже автоматизируют рутину</span>
-        </h2>
+      <div className="relative z-10 grid items-stretch gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <Eyebrow>{content.pain.eyebrow}</Eyebrow>
+          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
+            Все говорят про ИИ, <span className="text-cyan-200">но как его внедрять?</span>
+          </h2>
+          <p className="mt-5 text-sm leading-7 text-slate-300">{content.pain.lead}</p>
+          <p className="mt-5 text-sm font-medium text-white">{content.pain.missingTitle}</p>
+          <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            {content.pain.missing.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm leading-7 text-slate-300">{content.pain.close}</p>
+          <CtaLink href="/#register" label="pain" className={`${cta} mt-6`}>
+            {content.pain.cta}
+          </CtaLink>
+        </div>
+        <PhotoFrame src={content.pain.image} alt={content.pain.alt} />
       </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {content.pain.cards.map((card) => (
-          <article key={card.title} className="glass overflow-hidden rounded-3xl">
-            <Image src={card.image} alt={card.alt} width={640} height={640} className="h-40 w-full object-cover" />
-            <div className="p-5">
-              <h3 className="font-display text-lg text-white">{card.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
-            </div>
-          </article>
-        ))}
+    </section>
+  );
+}
+
+function Vibe() {
+  return (
+    <section id="vibe" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div className="grid items-stretch gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <PhotoFrame src={content.vibe.image} alt={content.vibe.alt} />
+        <div>
+          <Eyebrow>{content.vibe.eyebrow}</Eyebrow>
+          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.vibe.title}</h2>
+          <p className="mt-5 text-sm leading-7 text-slate-300">{content.vibe.text}</p>
+        </div>
       </div>
-      <p className="mt-8 text-slate-300">
-          За 3 дня вы разберётесь с этим <span className="text-cyan-200">на своём кейсе</span>.
-        </p>
-      <CtaLink href="/#register" label="pain" className={`${cta} mt-6`}>
-        {content.pain.cta}
-      </CtaLink>
     </section>
   );
 }
@@ -223,13 +246,18 @@ function Result() {
       <div className="relative z-10">
       <Eyebrow>{content.result.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">
-        Что у вас будет <span className="text-cyan-200">через 3 дня</span>
+        Пять рабочих настроек, <span className="text-cyan-200">которые нужны почти каждому бизнесу</span>
       </h2>
       <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.result.items.map((item) => (
-          <li key={item.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
+        {content.result.items.map((item, index) => (
+          <li
+            key={item.title}
+            className={`holiday-card glass flex items-start gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200 ${index === content.result.items.length - 1 && content.result.items.length % 2 === 1 ? "md:col-span-2" : ""}`}
+          >
             <SenseMark name={item.mark} />
-            {item.text}
+            <span>
+              <span className="font-medium text-white">{item.title}.</span> {item.text}
+            </span>
           </li>
         ))}
       </ul>
@@ -242,12 +270,40 @@ function Result() {
   );
 }
 
+function Format() {
+  return (
+    <section className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <FestiveShape src="/images/xmas-bell.png" className="right-0 top-0 w-14 sm:w-28" />
+      <div className="relative z-10 grid items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <Eyebrow>{content.format.eyebrow}</Eyebrow>
+          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.format.title}</h2>
+          <p className="mt-5 text-sm leading-7 text-slate-300">{content.format.text}</p>
+          <p className="mt-6 text-sm font-medium text-white">{content.format.groupsTitle}</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {content.format.groups.map((group) => (
+              <article key={group.title} className="holiday-card glass rounded-2xl px-4 py-4">
+                <p className="text-sm text-slate-300">{group.title}</p>
+                <p className="font-display mt-1 text-2xl text-white">{group.time}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-6 text-cyan-100">{content.format.dates}</p>
+        </div>
+        <PhotoFrame src={content.format.image} alt={content.format.alt} />
+      </div>
+    </section>
+  );
+}
+
 function Audience() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.audience.eyebrow}</Eyebrow>
       <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.audience.title}</h2>
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+        <PhotoFrame src={content.audience.image} alt={content.audience.alt} />
+        <div className="grid gap-4">
         <article className="glass rounded-3xl p-6">
           <h3 className="font-display text-xl text-white">{content.audience.fitTitle}</h3>
           <ul className="mt-5 space-y-3 text-sm text-slate-300">
@@ -270,6 +326,7 @@ function Audience() {
             ))}
           </ul>
         </article>
+        </div>
       </div>
       <p className="mt-6 inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-medium text-cyan-200">
         {content.audience.note}
@@ -303,41 +360,39 @@ function Program() {
 function Expert() {
   return (
     <section id="expert" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="absolute -inset-4 rounded-[2.2rem] bg-gradient-to-br from-cyan-400/25 via-transparent to-[#e23d3d]/25 blur-2xl" />
-          <div className="glow-border relative overflow-hidden rounded-[2rem] bg-black">
-            <Image
-              src="/images/speaker.webp"
-              alt={content.expert.photoAlt}
-              width={800}
-              height={1200}
-              className="aspect-[4/5] h-auto w-full object-cover object-[center_12%]"
-            />
-          </div>
-        </div>
-        <div>
+      <div className="grid items-center gap-10 lg:grid-cols-[16rem_1fr]">
+        <Image
+          src="/images/speaker.webp"
+          alt={content.expert.photoAlt}
+          width={800}
+          height={1200}
+          className="mx-auto h-auto w-full max-w-[16rem] rounded-[2rem] object-contain"
+        />
+        <div className="flex flex-col justify-center">
           <Eyebrow>{content.expert.eyebrow}</Eyebrow>
           <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.expert.title}</h2>
           <p className="font-display mt-6 text-3xl text-white">{content.expert.name}</p>
           <p className="mt-3 text-lg text-cyan-200">{content.expert.role}</p>
-          <ul className="mt-6 grid gap-3">
-            {content.expert.facts.map((fact) => (
-              <li key={fact.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm text-slate-200">
-                <SenseMark name={fact.mark} />
-                {fact.text}
-              </li>
-            ))}
-          </ul>
-          <a
-            href={CONTACTS.siteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex text-sm text-cyan-200 underline decoration-cyan-300/40 underline-offset-4"
-          >
-            {content.expert.siteLabel}
+          <p className="mt-4 text-sm leading-7 text-slate-300">{content.expert.bio}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Agency() {
+  return (
+    <section id="agency" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div className="grid items-stretch gap-8 lg:grid-cols-2">
+        <div className="flex flex-col justify-center">
+          <Eyebrow>организатор</Eyebrow>
+          <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.expert.agencyTitle}</h2>
+          <p className="mt-5 text-sm leading-7 text-slate-300">{content.expert.agency}</p>
+          <a href={CONTACTS.siteUrl} target="_blank" rel="noopener noreferrer" className={`${cta} mt-6`}>
+            {content.expert.agencyCta}
           </a>
         </div>
+        <PhotoFrame src={content.expert.forumImage} alt={content.expert.forumAlt} />
       </div>
     </section>
   );
@@ -347,9 +402,7 @@ function Cases() {
   return (
     <section id="cases" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <Eyebrow>{content.cases.eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">
-        Показываем на <span className="text-cyan-200">реальных кейсах</span>, а не на слайдах
-      </h2>
+      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.cases.title}</h2>
       <CaseCarousel />
       <a
         href={CONTACTS.siteUrl}
@@ -368,31 +421,11 @@ function Cases() {
   );
 }
 
-function Terms() {
-  return (
-    <section id="terms" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-      <FestiveShape src="/images/xmas-gift.png" className="right-0 top-0 w-14 sm:w-28" />
-      <div className="relative z-10">
-      <Eyebrow>{content.terms.eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 max-w-2xl text-3xl leading-tight text-white sm:text-4xl">{content.terms.title}</h2>
-      <ul className="mt-8 grid gap-3 md:grid-cols-2">
-        {content.terms.items.map((item) => (
-          <li key={item.text} className="holiday-card glass flex items-center gap-3 rounded-2xl px-4 py-4 text-sm text-slate-200">
-            <SenseMark name={item.mark} />
-            {item.text}
-          </li>
-        ))}
-      </ul>
-      <Path />
-      </div>
-    </section>
-  );
-}
-
 function Register() {
   return (
     <section id="register" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+      <Path />
+      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
         <div className="contents lg:block">
           <div className="order-1">
             <Eyebrow>{content.register.eyebrow}</Eyebrow>
@@ -417,10 +450,8 @@ function Register() {
 
 function Path() {
   return (
-    <div className="mt-12">
-      <Eyebrow>{content.path.eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">{content.path.title}</h2>
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+    <div>
+      <div className="grid gap-4 lg:grid-cols-2">
         <article className="glass rounded-3xl p-6">
           <h3 className="font-display text-xl text-white">{content.path.personTitle}</h3>
           <ol className="mt-5 space-y-3 text-sm text-slate-300">
@@ -463,9 +494,7 @@ function FinalCta() {
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <div className="glass glass-holly relative overflow-visible rounded-[2rem] px-6 py-10 sm:px-10">
         <FestiveShape src="/images/xmas-bauble.png" className="-right-2 -top-8 w-16 sm:w-28" />
-        <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">
-          Через 3 дня у вас будет <span className="text-cyan-200">агент</span>. Или ещё одна вкладка с идеями
-        </h2>
+        <h2 className="font-display max-w-3xl text-3xl leading-tight text-white sm:text-4xl">{content.final.title}</h2>
         <PriceOffer className="mt-5" />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <CtaLink href="/#register" label="final" className={cta}>

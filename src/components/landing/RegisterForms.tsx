@@ -15,6 +15,7 @@ const personInitial = {
   contact: "",
   email: "",
   process: "",
+  group: "",
   consent: false,
 };
 
@@ -32,6 +33,7 @@ const legalInitial = {
   phone: "",
   participants: "1",
   participantNames: "",
+  group: "",
   consent: false,
 };
 
@@ -68,6 +70,43 @@ export function RegisterForms() {
       <p className="text-xs leading-5 text-slate-500">{content.register.legalHint}</p>
       {legalOpen ? <LegalForm onSuccess={setLegalDoneEmail} /> : null}
     </div>
+  );
+}
+
+function GroupField({ name, value, error, onChange }: { name: string; value: string; error?: string; onChange: (value: string) => void }) {
+  const fields = content.register.fields;
+  const options = [
+    { value: "morning", label: fields.groupMorning },
+    { value: "evening", label: fields.groupEvening },
+  ];
+
+  return (
+    <fieldset className="grid gap-2">
+      <legend className="flex w-full items-center justify-between gap-3 text-sm text-slate-300">
+        <span>{fields.group}</span>
+        <span className="shrink-0 text-[11px] uppercase tracking-wider text-slate-500">{fields.required}</span>
+      </legend>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className={`flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-3 text-sm text-white ${value === option.value ? "border-cyan-300/50 bg-cyan-300/10" : "border-white/10 bg-white/5"}`}
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              required
+              onChange={() => onChange(option.value)}
+              className="accent-cyan-300"
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+      {error ? <span className="text-xs text-red-300">{error}</span> : null}
+    </fieldset>
   );
 }
 
@@ -143,8 +182,9 @@ function IndividualForm() {
       <div className="mt-5 grid gap-4">
         <Field label={fields.name} name="name" required autoComplete="name" value={values.name} error={errors.name} onChange={(value) => update("name", value)} />
         <Field label={fields.contact} name="contact" required autoComplete="tel" value={values.contact} error={errors.contact} onChange={(value) => update("contact", value)} placeholder="@username или +375" />
-        <Field label={fields.email} name="email" type="email" autoComplete="email" inputMode="email" value={values.email} error={errors.email} onChange={(value) => update("email", value)} />
-        <Area label={fields.process} name="process" value={values.process} error={errors.process} onChange={(value) => update("process", value)} />
+        <Field label={fields.email} name="email" type="email" required autoComplete="email" inputMode="email" value={values.email} error={errors.email} onChange={(value) => update("email", value)} />
+        <Field label={fields.process} name="process" required value={values.process} error={errors.process} onChange={(value) => update("process", value)} placeholder="Например: заявки из Instagram в таблицу" />
+        <GroupField name="group" value={values.group} error={errors.group} onChange={(value) => update("group", value)} />
         <Consent checked={values.consent} error={errors.consent} onChange={(value) => update("consent", value)} />
         <Honeypot value={honeypot} onChange={setHoneypot} />
       </div>
@@ -258,6 +298,7 @@ function LegalForm({ onSuccess }: { onSuccess: (email: string) => void }) {
           onChange={(value) => update("participants", value)}
         />
         <Area label={fields.participantNames} name="participantNames" value={values.participantNames} error={errors.participantNames} onChange={(value) => update("participantNames", value)} />
+        <GroupField name="legal-group" value={values.group} error={errors.group} onChange={(value) => update("group", value)} />
         <Consent checked={values.consent} error={errors.consent} onChange={(value) => update("consent", value)} />
         <Honeypot value={honeypot} onChange={setHoneypot} />
       </div>
