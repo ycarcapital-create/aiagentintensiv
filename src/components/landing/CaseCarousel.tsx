@@ -45,10 +45,12 @@ export function CaseCarousel() {
           <article
             key={item.title}
             data-case
-            className="glass w-[min(86vw,24rem)] shrink-0 snap-start overflow-hidden rounded-3xl"
+            className="glass grid w-[min(92vw,40rem)] shrink-0 snap-start overflow-hidden rounded-3xl sm:grid-cols-2"
           >
-            <Image src={item.image} alt={item.alt} width={640} height={360} className="h-44 w-full object-cover" />
-            <div className="p-5">
+            <div className="relative h-56 sm:h-full sm:min-h-64">
+              <Image src={item.image} alt={item.alt} fill className="object-cover" sizes="(min-width: 640px) 20rem, 92vw" />
+            </div>
+            <div className="flex flex-col justify-center p-5">
               <h3 className="font-display text-lg text-white">{item.title}</h3>
               <dl className="mt-4 space-y-3 text-sm leading-6">
                 <div>

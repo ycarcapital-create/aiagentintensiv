@@ -1,26 +1,5 @@
-const tones: Record<string, [string, string]> = {
-  calendar: ["#ffd0d0", "#c81e1e"],
-  people: ["#d9fff6", "#12b8a8"],
-  briefcase: ["#ffe7b0", "#c4841a"],
-  laptop: ["#d7fff4", "#149e90"],
-  papers: ["#ffd4d4", "#d12626"],
-  puzzle: ["#ffe3a8", "#d4921c"],
-  chat: ["#d8fff6", "#149e90"],
-  flag: ["#ffd0d0", "#c81e1e"],
-  bot: ["#d9fff6", "#12b8a8"],
-  list: ["#ffe7b0", "#c4841a"],
-  link: ["#d7fff4", "#149e90"],
-  clipboard: ["#ffd4d4", "#d12626"],
-  map: ["#ffe3a8", "#d4921c"],
-  medal: ["#ffe7b0", "#c4841a"],
-  spark: ["#d9fff6", "#12b8a8"],
-  layers: ["#ffd0d0", "#c81e1e"],
-  globe: ["#d7fff4", "#149e90"],
-  team: ["#ffe3a8", "#d4921c"],
-};
-
 function Glyph({ name }: { name: string }) {
-  const stroke = { fill: "none", stroke: "#fff", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (name === "calendar") {
     return (
       <g {...stroke}>
@@ -156,21 +135,9 @@ function Glyph({ name }: { name: string }) {
 }
 
 export function SenseMark({ name }: { name: string }) {
-  const [light, deep] = tones[name] ?? tones.spark;
-  const id = `sense-${name}`;
   return (
-    <span className="sense-mark" aria-hidden>
-      <svg viewBox="0 0 48 48" className="h-11 w-11">
-        <defs>
-          <radialGradient id={id} cx="32%" cy="28%" r="75%">
-            <stop offset="0%" stopColor={light} />
-            <stop offset="55%" stopColor={deep} />
-            <stop offset="100%" stopColor="#2a0608" />
-          </radialGradient>
-        </defs>
-        <circle cx="24" cy="25" r="16" fill="#000" opacity="0.28" />
-        <circle cx="24" cy="23" r="16" fill={`url(#${id})`} />
-        <ellipse cx="18" cy="16" rx="7" ry="3.5" fill="#fff" opacity="0.38" />
+    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 text-cyan-200" aria-hidden>
+      <svg viewBox="0 0 48 48" className="h-5 w-5">
         <Glyph name={name} />
       </svg>
     </span>
