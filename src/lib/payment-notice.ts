@@ -38,7 +38,7 @@ function customerLine(checkout: CheckoutView): string[] {
 export function messageForCheckout(checkout: CheckoutView, outcome: PaymentOutcome): string {
   const title = outcome === "success" ? "✅ <b>Оплата интенсива прошла</b>" : "❌ <b>Оплата интенсива не прошла</b>";
   return [
-    "Интенсив «AI-агент за 3 дня»",
+    "Интенсив «Вайбкодим вашего AI-агента»",
     title,
     "",
     ...customerLine(checkout),

@@ -9,7 +9,7 @@ import { primaryButtonWide, secondaryButtonWide } from "@/components/landing/cla
 import { attributionPayload, Consent, Field, FormError, Honeypot } from "@/components/landing/Fields";
 import type { FieldErrors } from "@/lib/leads";
 
-const telegramHref = `${CONTACTS.telegramUrl}?text=${encodeURIComponent("Здравствуйте! Хочу консультацию по интенсиву «AI-агент за 3 дня».")}`;
+const telegramHref = `${CONTACTS.telegramUrl}?text=${encodeURIComponent("Здравствуйте! Хочу консультацию по интенсиву «Вайбкодим вашего AI-агента».")}`;
 
 export function ConsultWidget() {
   const [open, setOpen] = useState(false);
